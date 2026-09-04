@@ -13,6 +13,8 @@ Réseau social qui permet au propriétaire d'animaux de créer un profil pour ch
 
 ## Versions utilisé
 
+    php 8.2
+
 ## Étape pour récuperer le projet et préparer la base de données
 
     1. Cloner le projet dans le dossier www d ampps
