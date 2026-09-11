@@ -7,17 +7,50 @@ $versionPhp = PHP_VERSION;
 //lien vers les autres pages
 <ol>
     <li>Comme utilisateur, je veux créer un compte afin d'avoir accès au réseau sociaux</li>
+    <ul>
+        <li>Refusé si des informations sont manquantes</li>
+        <li>Refusé si un compte existe déjà</li>
+    </ul>
     <li>Comme utilisateur, je veux créer des profils pour chacun de mes animaux de compagnie</li>
+    <ul>
+        <li>Refusé si des informations sont manquantes</li>
+        <li>Refusé si un animal existe déjà</li>
+    </ul>
     <li>Comme utilisateur, je veux inscrire un de mes animaux de compagnie dans une activité</li>
-    <li>Comme utilisateur, je veux pouvoir publier du contenu seulememt a propos des animaux de compagnie</li>
+    <ul>
+        <li>Refusé si l'activité est pleine</li>
+        <li>Quand inscrit il va recevoir un message sur son compte</li>
+    </ul>
+    <li>Comme utilisateur, je veux pouvoir publier du contenu a propos des animaux de compagnie</li>
+    <ul>
+        <li>Refusé si un fichier n'est pas sélectionné</li>
+        <li>Refusé si l'utilisateur n'a pas sélectionner un profil pour l'ajouter a celui-ci</li>
+    </ul>
     <li>Comme utilisateur, je veux pouvoir ajouter mes animaux dans des groupes</li>
-    <li>Comme utilisateur, je veux pouvoir contacter d'autres propriétaires d'animaux pour organiser des activité entre les animaux</li>
+    <ul>
+        <li>Refusé si un groupe n'est pas sélectionné</li>
+        <li>Quand ajouter dans le groupe il va y avoir un badge du groupe sur le profil de l'animal</li>
+    </ul>
+    <li>Comme utilisateur, je veux pouvoir créer une nouvelle activité</li>
+    <ul>
+        <li>Refusé s'il manque des informations comme le nombre de place et l'endroit</li>
+        <li></li>
+    </ul>
     <li>Comme utilisateur, je veux pouvoir modifier les profils des animaux</li>
+    <ul>
+        <li></li>
+        <li></li>
+    </ul>
     <li>Comme utilisateur, je veux pouvoir supprimer les profils des animaux</li>
+    <ul>
+        <li></li>
+        <li></li>
+    </ul>
 </ol>
 <ul>
     <li><a href="index.php">Accueil</a></li>
     <li><a href="recits.php">Récits</a></li>
+    <li><a href="animaux.php">Animaux</a></li>
 </ul>
 <?php
 echo 'Liste des récits :';

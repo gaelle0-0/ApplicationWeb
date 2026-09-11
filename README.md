@@ -30,8 +30,15 @@ Réseau social qui permet au propriétaire d'animaux de créer un profil pour ch
 
 ## Config Apache a utilise
 
-    nom de fichier de config:
+    nom de fichier de config: httpd.conf
     bloc Alias:
+        Alias /projet "D:/Depots/Session4/ApplicationWebTransactionnelles/projet"
+
+        <Directory "D:/Depots/Session4/ApplicationWebTransactionnelles/projet">
+            Options -Indexes +FollowSymLinks
+            AllowOverride All
+            Require all granted
+        </Directory>
     Redémarrer Apache après chaque modification
 
 ## Adresse local
