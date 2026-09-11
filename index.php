@@ -21,6 +21,7 @@ $versionPhp = PHP_VERSION;
     <ul>
         <li><a href="index.php">Accueil</a></li>
         <li><a href="recits.php">Récits</a></li>
+        <li><a href="animaux.php">Animaux</a></li>
     </ul>  
 </body>
 </html>

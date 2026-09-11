@@ -1,0 +1,11 @@
+<?php
+
+declare(strict_types=1);
+
+function afficherAnimal(PDO $pdo): void
+{
+    $animaux = obtenirAnimaux($pdo);
+    $titrePage = 'Blogue de la semaine 2';
+
+    require __DIR__ . '/../Vues/animaux/index.php';
+}
