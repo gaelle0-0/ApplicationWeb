@@ -2,11 +2,6 @@
 
 <h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></h1>
 
-<ul>
-    <li><a href="index.php">Accueil</a></li>
-    <li><a href="recits.php">Récits</a></li>
-    <li><a href="animaux.php">Animaux</a></li>
-</ul> 
 <?php if ($animaux === []): ?>
     <p>Aucun animal n'est disponible.</p>
 <?php else: ?>

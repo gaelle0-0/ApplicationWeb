@@ -6,6 +6,13 @@
     <title><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></title>
 </head>
 <body>
+    <nav>
+        <ul>
+            <li class=<?=($pageActive ?? '') === 'accueil' ? 'active' : '' ?>><a href="index.php">Accueil</a></li>
+            <li class=<?=($pageActive ?? '') === 'recits' ? 'active' : '' ?>><a href="recits.php">Récits</a></li>
+            <li class=<?=($pageActive ?? '') === 'animaux' ? 'active' : '' ?>><a href="animaux.php">Animaux</a></li>
+        </ul>
+    </nav>
     <main>
         <?= $contenu ?>
     </main>
