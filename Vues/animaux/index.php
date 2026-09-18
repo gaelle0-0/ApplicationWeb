@@ -6,10 +6,9 @@
     <p>Aucun animal n'est disponible.</p>
 <?php else: ?>
     <?php foreach ($animaux as $animal): ?>
-        <article>
-            <h2><?= htmlspecialchars($animal['Nom'], ENT_QUOTES, 'UTF-8') ?></h2>
+        <article class="animal">
+            <h2 class="animal-name"><?= htmlspecialchars($animal['Nom'], ENT_QUOTES, 'UTF-8') ?></h2>
             <p><strong><?= htmlspecialchars($animal['Espece'], ENT_QUOTES, 'UTF-8') ?></strong></p>
-            <p><?= nl2br(htmlspecialchars($animal['Groupe_idGroupe'], ENT_QUOTES, 'UTF-8')) ?></p>
             <small>
                 Propriétaire
                 <?= htmlspecialchars($animal['Propriétaire_idPropriétaire'], ENT_QUOTES, 'UTF-8') ?>
