@@ -3,9 +3,8 @@
 <p><a href="index.php?action=animaux">Retour aux animaux</a></p>
  
 <article>
-    <h1><?= htmlspecialchars($animal['titre'], ENT_QUOTES, 'UTF-8') ?></h1>
-    <p><strong><?= htmlspecialchars($animal['resume'], ENT_QUOTES, 'UTF-8') ?></strong></p>
-    <p><?= nl2br(htmlspecialchars($animal['contenu'], ENT_QUOTES, 'UTF-8')) ?></p>
+    <h1><?= htmlspecialchars($animal['Nom'], ENT_QUOTES, 'UTF-8') ?></h1>
+    <p><strong><?= htmlspecialchars($animal['Espece'], ENT_QUOTES, 'UTF-8') ?></strong></p>
 </article>
  
 <?php require __DIR__ . '/../informations/liste.php'; ?>

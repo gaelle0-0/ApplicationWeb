@@ -15,7 +15,7 @@
     <?php endif; ?>
  
     <p>
-        <a href="index.php?action=information-formulaire&id=<?= (int) $animal['id'] ?>">
+        <a href="index.php?action=information-formulaire&id=<?= (int) $animal['idAnimal'] ?>">
             Ajouter une information
         </a>
     </p>

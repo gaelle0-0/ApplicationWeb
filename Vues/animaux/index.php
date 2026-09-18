@@ -7,7 +7,7 @@
 <?php else: ?>
     <?php foreach ($animaux as $animal): ?>
         <article class="animal">
-            <h2 class="animal-name"><?= htmlspecialchars($animal['Nom'], ENT_QUOTES, 'UTF-8') ?></h2>
+            <h2 class="animal-name"><a href="index.php?action=animal&id=<?= (int) $animal['idAnimal']?>"><?= htmlspecialchars($animal['Nom'], ENT_QUOTES, 'UTF-8') ?></a></h2>
             <p><strong><?= htmlspecialchars($animal['Espece'], ENT_QUOTES, 'UTF-8') ?></strong></p>
             <small>
                 Propriétaire

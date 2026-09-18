@@ -2,7 +2,7 @@
 <h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></h1>
 
 <?php
-$nomProjet = 'Nom provisoire';
+$nomProjet = 'Réseau Animaux';
 $auteur = 'Gaëlle Juteau';
 $versionPhp = PHP_VERSION;
 ?>
@@ -15,7 +15,6 @@ $versionPhp = PHP_VERSION;
 </head>
 <body>
     
-    <h1><?= htmlspecialchars($nomProjet) ?></h1>
     <p>Bonjour <?= htmlspecialchars($auteur) ?>!</p>
     <p>Je veux faire un réseau social consacré aux animaux de compagnie pour 
         permettre au propriétaire d'animaux de voir du contenu d'animaux et 

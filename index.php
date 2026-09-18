@@ -6,8 +6,10 @@ require_once __DIR__ . '/config/securite.php';
 require_once __DIR__ . '/Modeles/animal-modele.php';
 require_once __DIR__ . '/Modeles/information-modele.php';
 require_once __DIR__ . '/Controleurs/animal-controleur.php';
-require_once __DIR__ . '/Controleurs/information-controleur.php';
 require_once __DIR__ . '/Controleurs/erreur-controleur.php';
+require_once __DIR__ . '/Controleurs/information-controleur.php';
+require_once __DIR__ . '/Controleurs/index-controleur.php';
+require_once __DIR__ . '/Controleurs/recits-controlleur.php';
 
 demarrerSession();
 $action = $_GET['action'] ?? 'animaux';
@@ -87,11 +89,18 @@ try {
 
             supprimerInformationAction($pdo, $id);
             break;
+        case 'accueil':
+            afficherIndex($pdo);
+            break;
+        case 'recits':
+            afficherRecits($pdo);
+            break;
 
         default:
             afficherErreur('Page introuvable.', 404);
     }
 } catch (Throwable $exception) {
     error_log($exception->getMessage());
+    echo $exception->getMessage(); // TEMPORAIRE
     afficherErreur('Une erreur empêche le traitement de la demande.', 500);
 }
