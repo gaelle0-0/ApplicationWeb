@@ -111,6 +111,19 @@ CREATE TABLE IF NOT EXISTS `bdReseauAnimaux`.`Animal_has_Rencontre` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
+-- -----------------------------------------------------
+-- Table `bdReseauAnimaux`.`Information`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS informations (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    animal_id INT UNSIGNED NOT NULL,
+    titre VARCHAR(50) NOT NULL,
+    contenu TEXT NOT NULL,
+    date_ajout DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_informations_animal
+        FOREIGN KEY (animal_id) REFERENCES animaux(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

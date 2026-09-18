@@ -56,3 +56,12 @@ INSERT INTO `bdReseauAnimaux`.`Animal_has_Rencontre` (`Animal_idAnimal`, `Animal
 (4, 1, 2, 2),
 (3, 3, 2, 2),
 (5, 2, 3, 3);
+
+-- -----------------------------------------------------
+-- Informations
+-- -----------------------------------------------------
+INSERT INTO informations (animal_id, titre, contenu, date_ajout) VALUES
+    (1, 'Âge', '3 ans', '2026-09-01 10:00:00'),
+    (1, 'Comportement', 'Très sociable, s''entend bien avec les enfants.', '2026-09-01 10:05:00'),
+    (2, 'Âge', '7 ans', '2026-09-02 09:00:00');
+ 

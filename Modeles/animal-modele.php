@@ -9,7 +9,19 @@ function obtenirAnimaux(PDO $pdo): array
          FROM animal
          ORDER BY idAnimal DESC'
     );
-    $requete->execute();
-
-    return $requete->fetchAll();
+    $requete->execute(['id' => $idAnimal]);
+    $animal = $requete->fetchAll();
+    return $animal ?:null;
+}
+function obtenirAnimal(PDO $pdo, int $id): ?array{
+    $requete = $pdo->prepare(
+        'SELECT id, titre, resume, contenu
+         FROM animaux
+         WHERE id = :id'
+    );
+    $requete->execute(['id' => $id]);
+ 
+    $animal = $requete->fetch();
+ 
+    return $animal ?: null;
 }
