@@ -1,4 +1,3 @@
-<?php ob_start(); ?>
  
 <p><a href="index.php?action=animaux">Retour aux animaux</a></p>
  
@@ -9,7 +8,5 @@
  
 <?php require __DIR__ . '/../informations/liste.php'; ?>
  
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';
+
  

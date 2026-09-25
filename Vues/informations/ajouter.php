@@ -1,4 +1,3 @@
-<?php ob_start(); ?>
 
 <?php $premierChampErreur = array_key_first($erreurs); ?>
 
@@ -42,6 +41,3 @@
     <a href="index.php?action=animal&id=<?= (int) $animal['idAnimal'] ?>">Annuler</a>
 </form>
 
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';
