@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <nav>
-        <ul>
-            <li class=<?=($pageActive ?? '') === 'accueil' ? 'active' : '' ?>><a href="index.php">Accueil</a></li>
-            <li class=<?=($pageActive ?? '') === 'recits' ? 'active' : '' ?>><a href="recits.php">Récits</a></li>
-            <li class=<?=($pageActive ?? '') === 'animaux' ? 'active' : '' ?>><a href="animaux.php">Animaux</a></li>
-        </ul>
-    </nav>
+    <ul>
+        <li class="<?= ($pageActive ?? '') === 'accueil' ? 'active' : '' ?>"><a href="index.php?action=accueil">Accueil</a></li>
+        <li class="<?= ($pageActive ?? '') === 'recits' ? 'active' : '' ?>"><a href="index.php?action=recits">Récits</a></li>
+        <li class="<?= ($pageActive ?? '') === 'animaux' ? 'active' : '' ?>"><a href="index.php?action=animaux">Animaux</a></li>
+    </ul>
+</nav>
     <main>
         <?= $contenu ?>
     </main>

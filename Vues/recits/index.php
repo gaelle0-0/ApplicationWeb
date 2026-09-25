@@ -34,7 +34,7 @@
         <li>Refusé s'il manque des informations comme le nombre de place et l'endroit</li>
         <li>Va mettre un rappel dans l'accueil pour rappeler l'activité</li>
     </ul>
-    <li>Comme utilisateur, je veux pouvoir modifier les profils des animaux</li>
+    <li> <strong>Comme utilisateur, je veux pouvoir modifier les profils des animaux</strong></li>
     <ul>
         <li>Refusé si l'utilisateur n'est pas connecter</li>
         <li>Va afficher un message qui va confirmer les changement du profil a la suite du changement</li>

@@ -4,8 +4,10 @@ declare(strict_types=1);
 function afficherIndex(PDO $pdo): void
 {
     $titrePage = 'Réseau Animaux';
-    $contenu = '<h1>Bienvenue sur le réseau animaux</h1>';
     $pageActive = 'accueil';
-    require __DIR__ . '/../Vues/gabarit.php';
+    ob_start();
     require __DIR__ . '/../Vues/index/index.php';
+    $contenu = ob_get_clean();
+    
+    require __DIR__ . '/../Vues/gabarit.php';
 }
