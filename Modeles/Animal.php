@@ -21,10 +21,21 @@ class Animal extends Modele{
             'SELECT idAnimal, Nom, Espece, Groupe_idGroupe, Propriétaire_idPropriétaire
             FROM animal
             WHERE idAnimal = :id',
-            ['id => $id']
+            ['id' => $id]
         )->fetch();
     
         return $animal ?: null;
+    }
+    
+    public function obtenirPourProprietaire(int $proprietaireId): array
+    {
+        return $this->executer(
+            'SELECT idAnimal, Nom, Espece, Groupe_idGroupe, Propriétaire_idPropriétaire
+            FROM animal
+            WHERE Propriétaire_idPropriétaire = :proprietaire_id
+            ORDER BY Nom',
+            ['proprietaire_id' => $proprietaireId]
+        )->fetchAll();
     }
 }
 

@@ -116,14 +116,14 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `bdReseauAnimaux`.`Information`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS informations (
+CREATE TABLE IF NOT EXISTS `bdReseauAnimaux`.`informations` (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    animal_id INT UNSIGNED NOT NULL,
+    animal_id INT NOT NULL,
     titre VARCHAR(50) NOT NULL,
     contenu TEXT NOT NULL,
     date_ajout DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_informations_animal
-        FOREIGN KEY (animal_id) REFERENCES animaux(id)
+        FOREIGN KEY (animal_id) REFERENCES `bdReseauAnimaux`.`Animal` (`idAnimal`)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 

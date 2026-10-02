@@ -1,30 +1,41 @@
 <?php
 declare(strict_types=1);
 
-class Routeur{
+class Routeur
+{
     private $controleurAnimal;
     private $controleurInformation;
     private $controleurRecit;
+    private $controleurProprietaire;
     private $controleurErreur;
+    private $controleurAccueil;
 
     public function __construct(
         ControleurAnimal $controleurAnimal,
         ControleurInformation $controleurInformation,
         ControleurRecit $controleurRecit,
-        ControleurErreur $controleurErreur
-    ){
+        ControleurProprietaire $controleurProprietaire,
+        ControleurErreur $controleurErreur,
+        ControleurAccueil $controleurAccueil
+    ) {
         $this->controleurAnimal = $controleurAnimal;
         $this->controleurInformation = $controleurInformation;
         $this->controleurRecit = $controleurRecit;
+        $this->controleurProprietaire = $controleurProprietaire;
         $this->controleurErreur = $controleurErreur;
+        $this->controleurAccueil = $controleurAccueil;
     }
-    
-    public function router(): void{
-        $action = $_GET['action'] ?? 'animaux';
-        switch ($action){
+
+    public function router(): void
+    {
+        $action = $_GET['action'] ?? 'accueil';
+
+        switch ($action) {
+            case 'accueil':
+                $this->controleurAccueil->afficher();
+                break;
             case 'animaux':
-                $this->
-                controleurAnimal->index();
+                $this->controleurAnimal->index();
                 break;
             case 'animal':
                 $this->controleurAnimal->afficher($this->lireIdGet());
@@ -34,35 +45,39 @@ class Routeur{
                 break;
             case 'information-ajouter':
                 $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
-                $this->controleurInformation->ajouter($_POST);
+                $this->controleurInformation->ajouter();
+                break;
+            case 'information-confirmer-suppression':
+                $this->controleurInformation->confirmerSuppression($this->lireIdGet());
                 break;
             case 'information-supprimer':
                 $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
                 $this->controleurInformation->supprimer($this->lireIdPost());
                 break;
-            case 'information-confirmer-suppression':
-                $this->controleurInformation->confirmerSuppression($this->lireIdGet());
-                break;
             case 'recits':
-                $this->controleurRecit->Afficher();
+                $this->controleurRecit->afficher();
                 break;
             case 'connexion':
-                $this->ControleurProprietaire->connexion();
-                break;
-            case 'deconnexion':
-                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
-                $this->ControleurProprietaire->deconnecter();
+                $this->controleurProprietaire->connexion();
                 break;
             case 'authentification':
                 $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
-                $this->controleurUtilisateur->authentifier($_POST);
+                $this->controleurProprietaire->authentifier($_POST);
+                break;
+            case 'deconnexion':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurProprietaire->deconnecter();
+                break;
+            case 'proprietaires':
+                $this->controleurProprietaire->compte();
                 break;
             default:
                 $this->controleurErreur->afficher('Page introuvable.', 404);
         }
     }
 
-    public function lireIdGet(): int{
+    private function lireIdGet(): int
+    {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
         if ($id === false || $id === null) {
@@ -72,7 +87,18 @@ class Routeur{
         return $id;
     }
 
-    public function exigerEcriture($jeton): void
+    private function lireIdPost(): int
+    {
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+
+        if ($id === false || $id === null) {
+            throw new InvalidArgumentException('Identifiant invalide.', 400);
+        }
+
+        return $id;
+    }
+
+    private function exigerEcriture($jeton): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             throw new RuntimeException('Méthode non permise.', 405);

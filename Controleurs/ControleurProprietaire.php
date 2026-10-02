@@ -7,15 +7,19 @@ class ControleurProprietaire
     private $proprietaires;
     private $authentification;
     private $vue;
+    private $animaux;
 
     public function __construct(
         Proprietaire $proprietaires,
         Authentification $authentification,
-        Vue $vue
+        Vue $vue,
+        Animal $animaux
+
     ) {
         $this->proprietaires = $proprietaires;
         $this->authentification = $authentification;
         $this->vue = $vue;
+        $this->animaux = $animaux;
     }
 
     public function connexion(?string $erreur = null, string $identifiant = ''): void
@@ -31,7 +35,7 @@ class ControleurProprietaire
     {
         $identifiant = trim((string) ($donnees['identifiant'] ?? ''));
         $motDePasse = (string) ($donnees['mot_de_passe'] ?? '');
-        $proprietaire = $this->proprietaires->trouverParIdentifiant($identifiant);
+        $proprietaire = $this->proprietaires->obtenirParIdentifiant($identifiant);
 
         if ($proprietaire === null
             || !password_verify($motDePasse, $proprietaire['mot_de_passe'])) {
@@ -49,5 +53,21 @@ class ControleurProprietaire
         $this->authentification->deconnecter();
         header('Location: index.php?action=animaux');
         exit;
+    }
+
+    public function compte(): void
+    {
+        $utilisateur = $this->authentification->utilisateur();
+
+        if ($utilisateur === null) {
+            header('Location: index.php?action=connexion');
+            exit;
+        }
+
+        $this->vue->afficher('proprietaires/compte', [
+            'utilisateur' => $utilisateur,
+            'animaux' => $this->animaux->obtenirPourProprietaire($utilisateur['id']),
+            'pageActive' => 'proprietaires',
+        ], 'Compte');
     }
 }

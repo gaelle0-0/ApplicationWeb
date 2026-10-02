@@ -12,6 +12,6 @@ class ControleurErreur{
     public function afficher(string $message, int $statut): void
     {
         http_response_code($statut);
-        this->vue->afficher('erreur', ['messageErreur' =>$message], 'Erreur');
+        $this->vue->afficher('erreur', ['messageErreur' =>$message], 'Erreur');
     }
 }

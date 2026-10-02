@@ -28,7 +28,6 @@ class Authentification
             'mot_de_passe' => $utilisateur['mot_de_passe'],
         ];
     }
-
     public function utilisateur(): ?array
     {
         return $_SESSION['utilisateur'] ?? null;

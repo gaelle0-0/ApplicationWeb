@@ -11,11 +11,10 @@ INSERT INTO `bdReseauAnimaux`.`Groupe` (`idGroupe`, `Espece`, `nom`) VALUES
 -- -----------------------------------------------------
 -- Propriétaire
 -- -----------------------------------------------------
-INSERT INTO `bdReseauAnimaux`.`Propriétaire` (`idPropriétaire`, `nom`) VALUES
-(1, 'Tremblay'),
-(2, 'Gagnon'),
-(3, 'Lavoie');
-
+INSERT INTO `bdReseauAnimaux`.`Propriétaire` (`idPropriétaire`, `nom`, `identifiant`, `mot_de_passe`) VALUES
+(1, 'Tremblay', 'tremblay', '$2y$10$UFcAG0wByOPlVyAEJRDqYeKBOoFuakUix0qOvx4EXAI4mlDhGXlka'),
+(2, 'Gagnon',   'gagnon',   '$2y$10$XE6/ClVZGfvEfWQZZ3POOOl6U3pwEx4M8XPkfro5puR5bt352yrk2'),
+(3, 'Lavoie',   'lavoie',   '$2y$10$LPoUOgq2ufmXaoY5xQ9w8On7HfKov1u4gziFBBFIhU416XawqhXHS');
 -- -----------------------------------------------------
 -- Animal
 -- -----------------------------------------------------

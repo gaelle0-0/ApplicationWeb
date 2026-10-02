@@ -48,4 +48,9 @@ nav {
   font-weight: bold;
   font-size: 1.6em;
   font-style: italic;
+  text-decoration: none;
+}
+
+.animal-name a {
+  text-decoration: none;
 }

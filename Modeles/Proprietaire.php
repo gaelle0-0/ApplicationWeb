@@ -7,18 +7,18 @@ class Proprietaire extends Modele{
     public function obtenirTous(): array
     {
         return $this->executer(
-            'SELECT idPropriétaire, Nom, identifiant, mot_de_passe
+            'SELECT idPropriétaire AS id, nom, identifiant, mot_de_passe
             FROM propriétaire
             ORDER BY idPropriétaire DESC'
         )->fetchAll();
     }
-    public function obtenirParId(int $id): ?array
+    public function obtenirParIdentifiant(string $identifiant): ?array
     {
         $proprietaire = $this->executer(
-            'SELECT idPropriétaire, Nom, identifiant, mot_de_passe
+            'SELECT idPropriétaire AS id, nom, identifiant, mot_de_passe
             FROM propriétaire
-            WHERE idPropriétaire = :id',
-            ['id' => $id]
+            WHERE identifiant = :identifiant',
+            ['identifiant' => $identifiant]
         )->fetch();
         
         return $proprietaire ?: null;

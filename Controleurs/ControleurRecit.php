@@ -7,7 +7,7 @@ class ControleurRecit{
         $this->vue = $vue;
      }
     public function Afficher(){
-        $this->vue->afficherRecits('recits/index',[
+        $this->vue->afficher('recits/index',[
             'pageActive' => 'recits',
         ], 'Récits');
     }

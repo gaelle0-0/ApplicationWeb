@@ -11,7 +11,6 @@ class Information extends Modele{
             FROM informations
             ORDER BY date_ajout DESC, id DESC'
         )->fetchAll();
-    
     }
 
     public function obtenirParId(int $id): ?array
@@ -22,8 +21,19 @@ class Information extends Modele{
             WHERE id = :id',
             ['id' => $id]
         )->fetch();
-        
+
         return $information ?: null;
+    }
+
+    public function obtenirPourAnimal(int $animalId): array
+    {
+        return $this->executer(
+            'SELECT id, animal_id, titre, contenu, date_ajout
+            FROM informations
+            WHERE animal_id = :animal_id
+            ORDER BY date_ajout DESC, id DESC',
+            ['animal_id' => $animalId]
+        )->fetchAll();
     }
 
     public function ajouter(int $animalId, string $titre, string $contenu): int
@@ -37,7 +47,7 @@ class Information extends Modele{
                 'contenu' => $contenu,
             ]
         );
-    
+
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -49,9 +59,3 @@ class Information extends Modele{
         )->rowCount() === 1;
     }
 }
-
-
- 
-
-
-
