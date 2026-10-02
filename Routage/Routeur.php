@@ -78,6 +78,21 @@ class Routeur
                 $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
                 $this->controleurProprietaire->inscrire($_POST);
                 break;
+            case 'animal-formulaire':
+                $this->controleurAnimal->afficherFormulaire();
+                break;
+            case 'ajouter_animal':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurAnimal->ajouter($_POST);
+                break;
+            case 'supprimer_animal':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurAnimal->supprimer($this->lireIdPost());
+                break;
+            case 'modifier_animal':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurAnimal->modifier($this->lireIdPost(), $_POST);
+                break;
             default:
                 $this->controleurErreur->afficher('Page introuvable.', 404);
         }

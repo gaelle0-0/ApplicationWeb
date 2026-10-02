@@ -40,18 +40,21 @@ $pageActive = $pageActive ?? ($pagesParAction[$action] ?? '');
             <?php if ($utilisateurCourant !== null): ?>
                 <li class="<?= $pageActive === 'proprietaires' ? 'active' : '' ?>"><a href="index.php?action=proprietaires">Compte</a></li>
             <?php endif; ?>
+            <?php if ($utilisateurCourant !== null): ?>
+                <li>
+                    <form action="index.php?action=deconnexion" method="post">
+                        <input type="hidden" name="jeton_csrf"
+                            value="<?= htmlspecialchars(jetonCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                        <button class="bouton-nav" type="submit">Se déconnecter</button>
+                    </form>
+                </li>
+            <?php else: ?>
+                <li class="<?= $pageActive === 'connexion' ? 'active' : '' ?>">
+                    <a href="index.php?action=connexion">Connexion</a>
+                </li>
+            <?php endif; ?>
         </ul>
-        <?php if ($utilisateurCourant !== null): ?>
-            <span><?= htmlspecialchars($utilisateurCourant['nom'], ENT_QUOTES, 'UTF-8') ?></span>
-            <form action="index.php?action=deconnexion" method="post">
-                <input type="hidden" name="jeton_csrf"
-                    value="<?= htmlspecialchars(jetonCsrf(), ENT_QUOTES, 'UTF-8') ?>">
-                <button type="submit">Se déconnecter</button>
-            </form>
-        <?php else: ?>
-            <a href="index.php?action=connexion"
-            class="<?= $pageActive === 'connexion' ? 'active' : '' ?>">Connexion</a>
-        <?php endif; ?>
+        
     </nav>
     <main>
         <?= $contenu ?>

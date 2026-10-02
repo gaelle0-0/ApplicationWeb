@@ -15,4 +15,10 @@
             </a>
         <?php endforeach; ?>
     </div>
+    <div>
+        <a class="bouton-supprimer-animal" >Supprimer un profil animal (Pas encore fait)</a>
+    </div>
 <?php endif; ?>
+<div>
+    <a class="bouton-ajouter-animal" href="index.php?action=animal-formulaire">Ajouter un profil animal</a>
+</div>

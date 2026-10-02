@@ -3,7 +3,7 @@
 
 <h3>Liste des récits utilisateurs et des critères d'acceptation</h3>
 <ol>
-    <li>Comme utilisateur, je veux créer un compte afin d'avoir accès au réseau sociaux</li>
+    <li><strong>Comme utilisateur, je veux créer un compte afin d'avoir accès au réseau sociaux</strong></li>
     <ul>
         <li>Refusé si des informations sont manquantes</li>
         <li>Refusé si un compte existe déjà</li>
