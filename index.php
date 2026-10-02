@@ -3,104 +3,49 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config/securite.php';
-require_once __DIR__ . '/Modeles/animal-modele.php';
-require_once __DIR__ . '/Modeles/information-modele.php';
-require_once __DIR__ . '/Controleurs/animal-controleur.php';
-require_once __DIR__ . '/Controleurs/erreur-controleur.php';
-require_once __DIR__ . '/Controleurs/information-controleur.php';
-require_once __DIR__ . '/Controleurs/index-controleur.php';
-require_once __DIR__ . '/Controleurs/recits-controlleur.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/Modeles/Animal.php';
+require_once __DIR__ . '/Modeles/Information.php';
+require_once __DIR__ . '/Modeles/Proprietaire.php';
+require_once __DIR__ . '/Modeles/Modele.php';
+require_once __DIR__ . '/Vues/Vue.php';
+require_once __DIR__ . '/Controleurs/ControleurAnimal.php';
+require_once __DIR__ . '/Controleurs/ControleurErreur.php';
+require_once __DIR__ . '/Controleurs/ControleurInformation.php';
+require_once __DIR__ . '/Controleurs/ControleurRecit.php';
+require_once __DIR__ . '/Controleurs/ControleurProprietaire.php';
+require_once __DIR__ . '/Controleurs/ControleurAccueil.php';
+require_once __DIR__ . '/Services/Authentification.php';
+require_once __DIR__ . '/Routage/Routeur.php';
 
-demarrerSession();
-$action = $_GET['action'] ?? 'animaux';
-
+$authentification = new Authentification();
+$vue = new Vue($authentification);
+$proprietaires = new Proprietaire($pdo);
+$animaux = new Animal($pdo);
+$controleurProprietaire = new ControleurProprietaire($proprietaires, $authentification, $vue, $animaux);
+$informations = new Information($pdo);
+$animaux = new Animal($pdo);
+$controleurErreur = new ControleurErreur($vue);
+$controleurAnimal = new ControleurAnimal($animaux, $proprietaires, $informations, $authentification, $vue, $controleurErreur);
+$controleurInformation = new ControleurInformation($animaux, $informations, $vue, $controleurErreur);
+$controleurRecit = new ControleurRecit($vue);
+$controleurAccueil = new ControleurAccueil($vue);
+$routeur = new Routeur($controleurAnimal, $controleurInformation, $controleurRecit, $controleurProprietaire, $controleurErreur, $controleurAccueil);
 try {
-    require_once __DIR__ . '/config/database.php';
-
-    switch ($action) {
-        case 'animaux':
-            afficherAnimaux($pdo);
-            break;
-
-        case 'animal':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            afficherAnimal($pdo, $id);
-            break;
-
-        case 'information-formulaire':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            afficherFormulaireInformation($pdo, $id);
-            break;
-
-        case 'information-ajouter':
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-
-            ajouterInformationAction($pdo);
-            break;
-
-        case 'confirmer-suppression-information':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            confirmerSuppressionInformation($pdo, $id);
-            break;
-
-        case 'supprimer-information':
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-
-            $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            supprimerInformationAction($pdo, $id);
-            break;
-        case 'accueil':
-            afficherIndex($pdo);
-            break;
-        case 'recits':
-            afficherRecits($pdo);
-            break;
-
-        default:
-            afficherErreur('Page introuvable.', 404);
-    }
+    $routeur->router();
 } catch (Throwable $exception) {
-    error_log($exception->getMessage());
-    echo $exception->getMessage(); // TEMPORAIRE
-    afficherErreur('Une erreur empêche le traitement de la demande.', 500);
+        echo $exception->getMessage() . ' — ' . $exception->getFile() . ' ligne ' . $exception->getLine();
+
+    $statut = in_array($exception->getCode(), [400, 403, 404, 405], true)
+        ? $exception->getCode()
+        : 500;
+    $message = $statut === 500
+        ? 'Une erreur empêche le traitement de la demande.'
+        : $exception->getMessage();
+
+    if ($statut === 500) {
+        error_log($exception->getMessage());
+    }
+
+    $controleurErreur->afficher($message, $statut);
 }

@@ -1,4 +1,3 @@
-<?php ob_start(); ?>
 
 <h1>Confirmer la suppression</h1>
 
@@ -21,6 +20,3 @@
     </a>
 </form>
 
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';
