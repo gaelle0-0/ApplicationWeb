@@ -46,6 +46,17 @@ class Routeur{
             case 'recits':
                 $this->controleurRecit->Afficher();
                 break;
+            case 'connexion':
+                $this->ControleurProprietaire->connexion();
+                break;
+            case 'deconnexion':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->ControleurProprietaire->deconnecter();
+                break;
+            case 'authentification':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurUtilisateur->authentifier($_POST);
+                break;
             default:
                 $this->controleurErreur->afficher('Page introuvable.', 404);
         }

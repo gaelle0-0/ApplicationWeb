@@ -13,17 +13,19 @@ require_once __DIR__ . '/Controleurs/ControleurAnimal.php';
 require_once __DIR__ . '/Controleurs/ControleurErreur.php';
 require_once __DIR__ . '/Controleurs/ControleurInformation.php';
 require_once __DIR__ . '/Controleurs/ControleurRecit.php';
+require_once __DIR__ . '/Controleurs/ControleurProprietaire.php';
 
-demarrerSession();
-$animaux = new Animal($pdo);
+$authentification = new Authentification();
+$vue = new Vue($authentification);
 $proprietaires = new Proprietaire($pdo);
+$controleurProprietaire = new ControleurProprietaire($proprietaires, $vue, $authentification, $controleurErreur);
 $informations = new Information($pdo);
-$vue = new Vue();
+$animaux = new Animal($pdo);
 $controleurErreur = new ControleurErreur($vue);
 $controleurAnimal = new ControleurAnimal($animaux, $proprietaires, $informations, $vue, $controleurErreur);
 $controleurInformation = new ControleurInformation($informations, $vue, $controleurErreur);
 $controleurRecit = new ControleurRecit($vue);
-$routeur = new Routeur($controleurAnimal, $controleurInformation, $controleurRecit, $controleurErreur);
+$routeur = new Routeur($controleurAnimal, $controleurInformation, $controleurRecit, $controleurProprietaire, $controleurErreur);
 try {
     $routeur->router();
 } catch (Throwable $exception) {
