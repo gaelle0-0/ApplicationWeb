@@ -29,7 +29,7 @@ ENGINE = InnoDB;
 -- Table `bdReseauAnimaux`.`Propriétaire`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `bdReseauAnimaux`.`Propriétaire` (
-  `idPropriétaire` INT NOT NULL,
+  `idPropriétaire` INT NOT NULL AUTO_INCREMENT,
   `nom` VARCHAR(45) NULL,
   `identifiant` VARCHAR(150) NOT NULL UNIQUE,
   `mot_de_passe` VARCHAR(255) NOT NULL,

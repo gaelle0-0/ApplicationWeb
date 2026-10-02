@@ -19,3 +19,5 @@
 
     <button type="submit">Se connecter</button>
 </form>
+
+<p>Pas encore de compte ? <a href="index.php?action=inscription">S'inscrire</a></p>

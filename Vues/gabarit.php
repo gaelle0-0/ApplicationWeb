@@ -13,6 +13,9 @@ $pagesParAction = [
     'proprietaires'                     => 'proprietaires',
     'connexion'                         => 'connexion',
     'authentification'                  => 'connexion',
+    'deconnexion'                       => 'connexion',
+    'inscription'                       => 'connexion',
+    'inscrire'                          => 'connexion',
 ];
 
 $pageActive = $pageActive ?? ($pagesParAction[$action] ?? '');

@@ -54,6 +54,44 @@ class ControleurProprietaire
         header('Location: index.php?action=animaux');
         exit;
     }
+    public function inscription(?string $erreur = null, string $nom = '', string $identifiant = ''): void
+    {
+        $this->vue->afficher(
+            'proprietaires/insccription',
+            compact('erreur', 'nom', 'identifiant'),
+            'Inscription'
+        );
+    }
+    public function inscrire(array $donnees): void
+    {
+        $nom = trim((string) ($donnees['nom'] ?? ''));
+        $identifiant = trim((string) ($donnees['identifiant'] ?? ''));
+        $motDePasse = (string) ($donnees['mot_de_passe'] ?? '');
+        $confirmation = (string) ($donnees['confirmation'] ?? '');
+
+        if ($motDePasse !== $confirmation) {
+            $this->inscription('Les mots de passe ne correspondent pas.', $nom, $identifiant);
+            return;
+        }
+
+        try {
+            $idProprietaire = $this->proprietaires->ajouter($nom, $identifiant, $motDePasse);
+            $proprietaire = [
+                'id' => $idProprietaire,
+                'nom' => $nom,
+                'identifiant' => $identifiant,
+            ];
+            $this->authentification->connecter($proprietaire);
+            header('Location: index.php?action=animaux');
+            exit;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->inscription('Cet identifiant est déjà utilisé.', $nom, $identifiant);
+                return;
+            }
+            throw $e; 
+        }
+    }
 
     public function compte(): void
     {

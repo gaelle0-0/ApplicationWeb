@@ -71,6 +71,13 @@ class Routeur
             case 'proprietaires':
                 $this->controleurProprietaire->compte();
                 break;
+            case 'inscription':
+                $this->controleurProprietaire->inscription();
+                break;
+            case 'inscrire':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurProprietaire->inscrire($_POST);
+                break;
             default:
                 $this->controleurErreur->afficher('Page introuvable.', 404);
         }

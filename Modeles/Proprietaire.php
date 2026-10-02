@@ -23,4 +23,19 @@ class Proprietaire extends Modele{
         
         return $proprietaire ?: null;
     }
+
+    public function ajouter(string $nom, string $identifiant, string $motDePasse): int
+    {
+        $this->executer(
+            'INSERT INTO propriétaire (nom, identifiant, mot_de_passe)
+            VALUES (:nom, :identifiant, :mot_de_passe)',
+            [
+                'nom' => $nom,
+                'identifiant' => $identifiant,
+                'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
+            ]
+        );
+
+        return (int) $this->pdo->lastInsertId();
+    }
 }
