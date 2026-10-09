@@ -9,37 +9,20 @@ Réseau social qui permet au propriétaire d'animaux de créer un profil pour ch
 
 ## Logiciel requis
 
-    -AMPPS, Apache, PHP et MySQL
-
-## Versions utilisé
-
-    php 8.2
+    -Laravel, Docker et MySQL
 
 ## Étape pour récuperer le projet et préparer la base de données
 
-    1. Cloner le projet dans le dossier www d ampps
-    2. Ouvrir myAdmin dans ampps
-    3. Créer une base de donnée
-    4. Importer le fichier sql
+    1.
+    2.
+    3.
+    4.
 
-## Maniere de demarrer Apache et MySQL
+## Étapes pour reconstruire et démarrer Laravel dans docker
 
-    1. Ouvrir Ampps
+    1.
     2. Mettre à on Apache et MySql
     3. S'assurer qu'ils sont allumé
-
-## Config Apache a utilise
-
-    nom de fichier de config: httpd.conf
-    bloc Alias:
-        Alias /projet "D:/Depots/Session4/ApplicationWebTransactionnelles/projet"
-
-        <Directory "D:/Depots/Session4/ApplicationWebTransactionnelles/projet">
-            Options -Indexes +FollowSymLinks
-            AllowOverride All
-            Require all granted
-        </Directory>
-    Redémarrer Apache après chaque modification
 
 ## Adresse local
 
