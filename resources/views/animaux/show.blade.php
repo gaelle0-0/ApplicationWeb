@@ -11,3 +11,10 @@
 @empty
     <p>Aucun commentaire.</p>
 @endforelse
+
+<p><a href="{{ route('animaux.edit', $animal) }}">Modifier</a></p>
+<form method="post" action="{{ route('animaux.destroy', $animal) }}">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Supprimer</button>
+</form>

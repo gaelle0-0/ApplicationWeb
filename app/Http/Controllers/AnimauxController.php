@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Animaux;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\EnregistrerAnimalRequest;
+use App\Models\Animaux;
+use App\Models\User;
+
 
 class AnimauxController extends Controller
 {
@@ -27,15 +31,24 @@ class AnimauxController extends Controller
      */
     public function create()
     {
-        //
+        return view("animiaux.create");
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(EnregistrerAnimalRequest $request): RedirectResponse
     {
-        //
+        $user = User::query()->firstOrFail();
+
+        $animal = Animal::create([
+            ...$request->validated(),
+            'user_id' => $user->id,
+            'published_at' => now(),
+        ]);
+
+        return redirect()->route('animaux.show', $animal)
+            ->with('status', 'Animal créé.');
     }
 
     /**
@@ -53,24 +66,30 @@ class AnimauxController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Animal $animal): View
     {
-        //
+        return view('animaux.edit', compact('animal'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EnregistrerAnimalRequest $request, Animal $animal): RedirectResponse
     {
-        //
+        $animal->update($request->validated());
+
+        return redirect()->route('animaux.show', $animal)
+            ->with('status', 'Article modifié.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Animal $animal): RedirectResponse
     {
-        //
+        $animal->delete();
+
+        return redirect()->route('animaux.index')
+            ->with('status', 'Animal supprimé.');
     }
 }
