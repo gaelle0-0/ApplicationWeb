@@ -18,3 +18,4 @@
     @method('DELETE')
     <button type="submit">Supprimer</button>
 </form>
+<p><a href="{{ route('animaux.index', $animal) }}">Retour</a></p>

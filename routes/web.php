@@ -7,4 +7,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('animaux', AnimauxController::class);
+Route::resource('animaux', AnimauxController::class)
+    ->parameters(['animaux' => 'animal']);

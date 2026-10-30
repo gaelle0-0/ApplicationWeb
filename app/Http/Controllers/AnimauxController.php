@@ -31,7 +31,7 @@ class AnimauxController extends Controller
      */
     public function create()
     {
-        return view("animiaux.create");
+        return view("animaux.create");
     }
 
     /**
@@ -41,7 +41,7 @@ class AnimauxController extends Controller
     {
         $user = User::query()->firstOrFail();
 
-        $animal = Animal::create([
+        $animal = Animaux::create([
             ...$request->validated(),
             'user_id' => $user->id,
             'published_at' => now(),
@@ -54,7 +54,7 @@ class AnimauxController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Animaux $animaux): View
+    public function show(Animaux $animal): View
     {
         abort_if($animal->published_at === null, 404);
 
@@ -66,7 +66,7 @@ class AnimauxController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Animal $animal): View
+    public function edit(Animaux $animal): View
     {
         return view('animaux.edit', compact('animal'));
     }
@@ -74,7 +74,7 @@ class AnimauxController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EnregistrerAnimalRequest $request, Animal $animal): RedirectResponse
+    public function update(EnregistrerAnimalRequest $request, Animaux $animal): RedirectResponse
     {
         $animal->update($request->validated());
 
@@ -85,7 +85,7 @@ class AnimauxController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Animal $animal): RedirectResponse
+    public function destroy(Animaux $animal): RedirectResponse
     {
         $animal->delete();
 
