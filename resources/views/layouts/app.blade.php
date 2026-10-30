@@ -8,6 +8,9 @@
     @stack('scripts')
 </head>
 <body>
+    <main>
+        @yield('content')
+    </main>
     <form method="post" action="{{ route('locale.update') }}" class="langue">
         @csrf
         <label for="locale">{{ __('interface.language') }}</label>
@@ -17,8 +20,6 @@
         </select>
         <button type="submit">{{ __('interface.apply') }}</button>
     </form>
-    <main>
-        @yield('content')
-    </main>
+    
 </body>
 </html>

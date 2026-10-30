@@ -119,13 +119,27 @@ class AnimauxController extends Controller
     {
         $path = $animal->image_path;
 
-        $animal->delete();
+        
 
         if ($path) {
             Storage::disk('public')->delete($path);
         }
-
+        $animal->delete();
         return redirect()->route('animaux.index')
             ->with('status', 'Animal supprimé.');
+    }
+
+    public function destroyImage(Animaux $animal): RedirectResponse
+    {
+        $path = $animal->image_path;
+
+        
+
+        if ($path) {
+             Storage::disk('public')->delete($path);
+        }
+        $animal->update(['image_path' => null]);
+        return redirect()->route('animaux.edit', $animal)
+            ->with('status', __('interface.image_deleted'));
     }
 }

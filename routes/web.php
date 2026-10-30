@@ -13,6 +13,9 @@ Route::get('/', function () {
 Route::get('/recherche/animaux', RechercheAnimalController::class)
     ->name('recherche.animaux');
 
+Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImage'])
+    ->name('animaux.image.destroy');
+
 Route::resource('animaux', AnimauxController::class)
     ->parameters(['animaux' => 'animal']);
 

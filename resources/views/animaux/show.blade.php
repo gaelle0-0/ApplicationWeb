@@ -24,7 +24,7 @@
     @endforelse
 
     <p class="actions">
-        <a class="bouton" href="{{ route('animaux.edit', $animal) }}">{{ __('interface.edit')}}r</a>
+        <a class="bouton" href="{{ route('animaux.edit', $animal) }}">{{ __('interface.edit')}}</a>
         <a class="bouton" href="{{ route('animaux.index') }}">{{ __('interface.back')}}</a>
     </p>
     <form method="post" action="{{ route('animaux.destroy', $animal) }}">
