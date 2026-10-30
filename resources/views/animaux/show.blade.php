@@ -1,6 +1,11 @@
 <article>
     <h1>{{ $animal->nom }}</h1>
     <p>{{ $animal->espece }} — par {{ $animal->user->name }}</p>
+    @if ($animal->image_path)
+        <img src="{{ Storage::disk('public')->url($animal->image_path) }}"
+            alt="{{ $animal->nom }}">
+    @endif
+
 </article>
 
 <h2>Commentaires</h2>

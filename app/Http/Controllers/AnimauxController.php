@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 use App\Http\Requests\EnregistrerAnimalRequest;
 use App\Models\Animaux;
 use App\Models\User;
@@ -41,12 +43,22 @@ class AnimauxController extends Controller
     {
         $user = User::query()->firstOrFail();
 
-        $animal = Animaux::create([
-            ...$request->validated(),
-            'user_id' => $user->id,
-            'published_at' => now(),
-        ]);
+        $data = $request->safe()->except('image');
+        $path = $request->file('image')?->store('animaux', 'public');
 
+        try {
+            $animal = Animaux::create([
+                ...$data,
+                'image_path' => $path,
+                'user_id' => $user->id,
+                'published_at' => now(),
+            ]);
+        } catch (Throwable $exception) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
         return redirect()->route('animaux.show', $animal)
             ->with('status', 'Animal créé.');
     }

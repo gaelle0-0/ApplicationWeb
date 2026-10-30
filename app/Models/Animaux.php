@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+
 class Animaux extends Model
 {
     use HasFactory;
 
     protected $table = 'animaux';
 
-    protected $fillable = ['user_id','nom','espece','published_at'];
+    protected $fillable = ['user_id', 'nom', 'espece', 'image_path', 'published_at'];
 
     protected function casts(): array{
         return ['published_at' =>'datetime'];
