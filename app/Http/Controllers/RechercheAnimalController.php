@@ -15,15 +15,18 @@ class RechercheAnimalController extends Controller
 
         $animaux = Animaux::query()
             ->whereNotNull('published_at')
-            ->where('nom', 'like', '%'.$data['q'].'%')
+            ->where(function ($query) use ($data) {
+                $query->where('nom', 'like', '%'.$data['q'].'%')
+                    ->orWhere('espece', 'like', '%'.$data['q'].'%');
+            })
             ->orderBy('nom')
             ->limit(8)
-            ->get(['id', 'nom']);
+            ->get(['id', 'nom', 'espece']);
 
         return response()->json([
             'data' => $animaux->map(fn (Animaux $animal) => [
                 'id' => $animal->id,
-                'label' => $animal->nom,
+                'label' => $animal->nom.' ('.$animal->espece.')',
                 'url' => route('animaux.show', $animal),
             ]),
         ]);
