@@ -3,8 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Animaux;
+use App\Models\Commentaire;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $user = User::factory()->create([
+            'name' => 'Administrateur',
+            'email' => 'administrateur@admin.com'
         ]);
+
+        Animaux::factory()
+            ->count(12)
+            ->has(Commentaire::factory()->count(2), 'comments')
+            ->create(['user_id' => $user->id]);
+
+        Animaux::factory()->nonPublie()->create(['user_id' => $user->id]);        
     }
 }

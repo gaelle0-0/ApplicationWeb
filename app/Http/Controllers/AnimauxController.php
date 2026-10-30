@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\EnregistrerAnimalRequest;
+use App\Models\Animaux;
+use App\Models\User;
+
+
+class AnimauxController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): View
+    {
+        $animaux = Animaux::query()
+            ->with('user:id,name')
+            ->whereNotNull('published_at')
+            ->latest('published_at')
+            ->paginate(10);
+
+        return view('animaux.index', compact('animaux'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view("animaux.create");
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(EnregistrerAnimalRequest $request): RedirectResponse
+    {
+        $user = User::query()->firstOrFail();
+
+        $animal = Animaux::create([
+            ...$request->validated(),
+            'user_id' => $user->id,
+            'published_at' => now(),
+        ]);
+
+        return redirect()->route('animaux.show', $animal)
+            ->with('status', 'Animal créé.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Animaux $animal): View
+    {
+        abort_if($animal->published_at === null, 404);
+
+        return view('animaux.show', [
+            'animal' => $animal->load('user', 'comments'),
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Animaux $animal): View
+    {
+        return view('animaux.edit', compact('animal'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(EnregistrerAnimalRequest $request, Animaux $animal): RedirectResponse
+    {
+        $animal->update($request->validated());
+
+        return redirect()->route('animaux.show', $animal)
+            ->with('status', 'Article modifié.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Animaux $animal): RedirectResponse
+    {
+        $animal->delete();
+
+        return redirect()->route('animaux.index')
+            ->with('status', 'Animal supprimé.');
+    }
+}
