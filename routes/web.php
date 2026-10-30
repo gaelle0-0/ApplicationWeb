@@ -1,11 +1,30 @@
 <?php
 
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AnimauxController;
+use App\Http\Controllers\RechercheAnimalController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/recherche/animaux', RechercheAnimalController::class)
+    ->name('recherche.animaux');
+
+Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImage'])
+    ->name('animaux.image.destroy');
+
 Route::resource('animaux', AnimauxController::class)
     ->parameters(['animaux' => 'animal']);
+
+Route::post('/langue', function (Request $request) {
+    $data = $request->validate([
+        'locale' => ['required', Rule::in(['fr', 'en'])],
+    ]);
+
+    $request->session()->put('locale', $data['locale']);
+
+    return back();
+})->name('locale.update');

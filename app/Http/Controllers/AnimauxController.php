@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 use App\Http\Requests\EnregistrerAnimalRequest;
 use App\Models\Animaux;
 use App\Models\User;
@@ -41,12 +43,22 @@ class AnimauxController extends Controller
     {
         $user = User::query()->firstOrFail();
 
-        $animal = Animaux::create([
-            ...$request->validated(),
-            'user_id' => $user->id,
-            'published_at' => now(),
-        ]);
+        $data = $request->safe()->except('image');
+        $path = $request->file('image')?->store('animaux', 'public');
 
+        try {
+            $animal = Animaux::create([
+                ...$data,
+                'image_path' => $path,
+                'user_id' => $user->id,
+                'published_at' => now(),
+            ]);
+        } catch (Throwable $exception) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
         return redirect()->route('animaux.show', $animal)
             ->with('status', 'Animal créé.');
     }
@@ -76,10 +88,28 @@ class AnimauxController extends Controller
      */
     public function update(EnregistrerAnimalRequest $request, Animaux $animal): RedirectResponse
     {
-        $animal->update($request->validated());
+        $data = $request->safe()->except('image');
+        $newPath = $request->file('image')?->store('animaux', 'public');
+        $oldPath = $animal->image_path;
+
+        try {
+            $animal->update([
+                ...$data,
+                ...($newPath ? ['image_path' => $newPath] : []),
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
         return redirect()->route('animaux.show', $animal)
-            ->with('status', 'Article modifié.');
+            ->with('status', 'Animal modifié.');
     }
 
     /**
@@ -87,9 +117,29 @@ class AnimauxController extends Controller
      */
     public function destroy(Animaux $animal): RedirectResponse
     {
-        $animal->delete();
+        $path = $animal->image_path;
 
+        
+
+        if ($path) {
+            Storage::disk('public')->delete($path);
+        }
+        $animal->delete();
         return redirect()->route('animaux.index')
             ->with('status', 'Animal supprimé.');
+    }
+
+    public function destroyImage(Animaux $animal): RedirectResponse
+    {
+        $path = $animal->image_path;
+
+        
+
+        if ($path) {
+             Storage::disk('public')->delete($path);
+        }
+        $animal->update(['image_path' => null]);
+        return redirect()->route('animaux.edit', $animal)
+            ->with('status', __('interface.image_deleted'));
     }
 }

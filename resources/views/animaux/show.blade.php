@@ -1,21 +1,35 @@
-<article>
-    <h1>{{ $animal->nom }}</h1>
-    <p>{{ $animal->espece }} — par {{ $animal->user->name }}</p>
-</article>
+@extends('layouts.app')
 
-<h2>Commentaires</h2>
-@forelse ($animal->comments as $comment)
+@section('title', $animal->nom)
+
+@section('content')
+    @if (session('status')) <p>{{ session('status') }}</p> @endif
+
     <article>
-        <p>{{ $comment->commentaire }}</p>
+        <h1>{{ $animal->nom }}</h1>
+        <p>{{ $animal->espece }} — par {{ $animal->user->name }}</p>
+        @if ($animal->image_path)
+            <img src="{{ Storage::disk('public')->url($animal->image_path) }}"
+                 alt="{{ $animal->nom }}">
+        @endif
     </article>
-@empty
-    <p>Aucun commentaire.</p>
-@endforelse
 
-<p><a href="{{ route('animaux.edit', $animal) }}">Modifier</a></p>
-<form method="post" action="{{ route('animaux.destroy', $animal) }}">
-    @csrf
-    @method('DELETE')
-    <button type="submit">Supprimer</button>
-</form>
-<p><a href="{{ route('animaux.index', $animal) }}">Retour</a></p>
+    <h2>Commentaires</h2>
+    @forelse ($animal->comments as $comment)
+        <article>
+            <p>{{ $comment->commentaire }}</p>
+        </article>
+    @empty
+        <p>Aucun commentaire.</p>
+    @endforelse
+
+    <p class="actions">
+        <a class="bouton" href="{{ route('animaux.edit', $animal) }}">{{ __('interface.edit')}}</a>
+        <a class="bouton" href="{{ route('animaux.index') }}">{{ __('interface.back')}}</a>
+    </p>
+    <form method="post" action="{{ route('animaux.destroy', $animal) }}">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="bouton danger">{{ __('interface.delete')}}</button>
+    </form>
+@endsection

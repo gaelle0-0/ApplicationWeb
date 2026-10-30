@@ -25,6 +25,7 @@ class EnregistrerAnimalRequest extends FormRequest
         return [
             'nom' => ['required', 'string', 'max:60'],
             'espece' => ['required', 'string', 'max:60'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }
