@@ -88,10 +88,28 @@ class AnimauxController extends Controller
      */
     public function update(EnregistrerAnimalRequest $request, Animaux $animal): RedirectResponse
     {
-        $animal->update($request->validated());
+        $data = $request->safe()->except('image');
+        $newPath = $request->file('image')?->store('animaux', 'public');
+        $oldPath = $animal->image_path;
+
+        try {
+            $animal->update([
+                ...$data,
+                ...($newPath ? ['image_path' => $newPath] : []),
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
         return redirect()->route('animaux.show', $animal)
-            ->with('status', 'Article modifié.');
+            ->with('status', 'Animal modifié.');
     }
 
     /**
@@ -99,7 +117,13 @@ class AnimauxController extends Controller
      */
     public function destroy(Animaux $animal): RedirectResponse
     {
+        $path = $animal->image_path;
+
         $animal->delete();
+
+        if ($path) {
+            Storage::disk('public')->delete($path);
+        }
 
         return redirect()->route('animaux.index')
             ->with('status', 'Animal supprimé.');
