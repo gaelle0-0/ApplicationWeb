@@ -13,10 +13,9 @@ Réseau social qui permet au propriétaire d'animaux de créer un profil pour ch
 
 ## Étape pour récuperer le projet et préparer la base de données
 
-    1.
-    2.
-    3.
-    4.
+    1. Démarrer la base de donner MySQL
+    2. Partir le docker avec " docker compose up -d "
+    3. Cliquer sur le lien pour avoir accès au site http://localhost:8080/animaux
 
 ## Étapes pour reconstruire et démarrer Laravel dans docker
 
@@ -26,7 +25,7 @@ Réseau social qui permet au propriétaire d'animaux de créer un profil pour ch
 
 ## Adresse local
 
-    http://localhost/projet/
+    http://localhost:8080/animaux
 
 ## Installation
 
