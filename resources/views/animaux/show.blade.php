@@ -24,12 +24,17 @@
     @endforelse
 
     <p class="actions">
-        <a class="bouton" href="{{ route('animaux.edit', $animal) }}">{{ __('interface.edit')}}</a>
-        <a class="bouton" href="{{ route('animaux.index') }}">{{ __('interface.back')}}</a>
+        @can('update', $animal)
+            <a class="bouton" href="{{ route('animaux.edit', $animal) }}">{{ __('interface.edit') }}</a>
+        @endcan
+        <a class="bouton" href="{{ route('animaux.index') }}">{{ __('interface.back') }}</a>
     </p>
-    <form method="post" action="{{ route('animaux.destroy', $animal) }}">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="bouton danger">{{ __('interface.delete')}}</button>
-    </form>
+
+    @can('delete', $animal)
+        <form method="post" action="{{ route('animaux.destroy', $animal) }}">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="bouton danger">{{ __('interface.delete') }}</button>
+        </form>
+    @endcan
 @endsection
