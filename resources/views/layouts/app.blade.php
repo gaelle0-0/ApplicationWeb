@@ -8,6 +8,17 @@
     @stack('scripts')
 </head>
 <body>
+    <nav>
+    @auth
+        <form method="post" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Se déconnecter</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}">Connexion</a>
+        <a href="{{ route('register') }}">Inscription</a>
+    @endauth
+</nav>
     <main>
         @yield('content')
     </main>

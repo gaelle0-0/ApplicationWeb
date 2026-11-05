@@ -25,6 +25,13 @@
 
         <label for="password_confirmation">Confirmation</label>
         <input id="password_confirmation" name="password_confirmation" type="password" required>
+        
+        <!-- Ajouter le reCAPTCHA (pas un robot) -->
+        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+        @error('g-recaptcha-response') <p>{{ $message }}</p> @enderror
+        @push('scripts')
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        @endpush
 
         <button type="submit">Créer le compte</button>
     </form>
