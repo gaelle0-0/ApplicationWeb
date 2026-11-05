@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 use App\Http\Requests\EnregistrerAnimalRequest;
 use App\Models\Animaux;
@@ -41,8 +42,6 @@ class AnimauxController extends Controller
      */
     public function store(EnregistrerAnimalRequest $request): RedirectResponse
     {
-        $user = User::query()->firstOrFail();
-
         $data = $request->safe()->except('image');
         $path = $request->file('image')?->store('animaux', 'public');
 
@@ -50,7 +49,7 @@ class AnimauxController extends Controller
             $animal = Animaux::create([
                 ...$data,
                 'image_path' => $path,
-                'user_id' => $user->id,
+                'user_id' => $request->user()->id,
                 'published_at' => now(),
             ]);
         } catch (Throwable $exception) {
@@ -59,7 +58,7 @@ class AnimauxController extends Controller
             }
             throw $exception;
         }
-        return redirect()->route('animaux.show', $animal)
+        return redirect()->route('account.show')
             ->with('status', 'Animal créé.');
     }
 
@@ -80,6 +79,7 @@ class AnimauxController extends Controller
      */
     public function edit(Animaux $animal): View
     {
+        Gate::authorize('update', $animal);
         return view('animaux.edit', compact('animal'));
     }
 
@@ -88,6 +88,8 @@ class AnimauxController extends Controller
      */
     public function update(EnregistrerAnimalRequest $request, Animaux $animal): RedirectResponse
     {
+        Gate::authorize('update', $animal);
+
         $data = $request->safe()->except('image');
         $newPath = $request->file('image')?->store('animaux', 'public');
         $oldPath = $animal->image_path;
@@ -117,9 +119,9 @@ class AnimauxController extends Controller
      */
     public function destroy(Animaux $animal): RedirectResponse
     {
-        $path = $animal->image_path;
+        Gate::authorize('update', $animal);
 
-        
+        $path = $animal->image_path;
 
         if ($path) {
             Storage::disk('public')->delete($path);
@@ -131,6 +133,7 @@ class AnimauxController extends Controller
 
     public function destroyImage(Animaux $animal): RedirectResponse
     {
+        Gate::authorize('update', $animal);
         $path = $animal->image_path;
 
         

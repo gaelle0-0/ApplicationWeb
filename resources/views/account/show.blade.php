@@ -4,6 +4,7 @@
 
 @section('content')
     <h1>Mon compte : {{ $user->name }}</h1>
+    <p><a class="bouton" href="{{ route('animaux.create') }}">{{ __('interface.add') }}</a></p>
 
     <h2>Mes animaux</h2>
     @forelse ($animaux as $animal)

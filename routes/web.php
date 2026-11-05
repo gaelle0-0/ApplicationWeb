@@ -58,8 +58,8 @@ Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImag
 
 // Resource controller pour les animaux
 Route::resource('animaux', AnimauxController::class)
-    ->parameters(['animaux' => 'animal']);
-
+    ->parameters(['animaux' => 'animal'])
+    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
 
 // Pour la langue de l application
 Route::post('/langue', function (Request $request) {

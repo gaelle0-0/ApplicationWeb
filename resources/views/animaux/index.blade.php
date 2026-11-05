@@ -7,7 +7,6 @@
 
     @if (session('status')) <p>{{ session('status') }}</p> @endif
 
-    <a class="bouton" href="{{ route('animaux.create') }}">{{ __('interface.add') }}</a>
 
     <label for="search">{{ __('interface.search') }}</label>
     <input id="search" type="search" autocomplete="off"
