@@ -7,13 +7,27 @@ use App\Http\Controllers\AnimauxController;
 use App\Http\Controllers\RechercheAnimalController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CompteController;
+use App\Http\Middleware\EnsureManager;
+use App\Http\Controllers\AdministrationController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+Route::middleware(['auth', EnsureManager::class])->group(function () {
+    Route::get('/administration', [AdministrationController::class, 'index'])
+        ->name('admin.index');
+});
 
-//Pour l inscfription
+//Pour le compte
+Route::get('/', [AnimauxController::class, 'index'])->name('home');
+
+Route::get('/compte', [CompteController::class, 'show'])
+    ->middleware('auth')->name('account.show');
+
+
+//Pour l inscription
 Route::get('/inscription', [InscriptionController::class, 'create'])
     ->middleware('guest')->name('register');
 
