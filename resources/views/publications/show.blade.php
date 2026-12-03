@@ -46,5 +46,13 @@
         @else
             <p><a href="{{ route('login') }}">Connectez-vous</a> pour aimer ou commenter.</p>
         @endauth
+        @can('delete', $publication)
+            <form method="POST" action="{{ route('publications.destroy', $publication) }}"
+                onsubmit="return confirm('Supprimer cette publication?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="bouton-danger">Supprimer la publication</button>
+            </form>
+        @endcan
     </article>
 @endsection

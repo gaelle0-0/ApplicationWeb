@@ -53,6 +53,8 @@ Route::middleware('auth')->group(function () {
         ->name('publications.aimer');
     Route::post('/publications/{publication}/commentaires', [PublicationController::class, 'commenter'])
         ->name('publications.commentaires.store');
+    Route::delete('/publications/{publication}', [PublicationController::class, 'destroy'])
+        ->name('publications.destroy');
 
     // Animaux : groupe et image
     Route::put('/animaux/{animal}/groupe', [AnimalGroupeController::class, 'update'])

@@ -9,6 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class PublicationController extends Controller
@@ -96,5 +97,19 @@ class PublicationController extends Controller
 
         return redirect()->route('publications.show', $publication)
             ->with('status', 'Commentaire ajouté.');
+    }
+
+    public function destroy(Publication $publication): RedirectResponse
+    {
+        Gate::authorize('delete', $publication);
+
+        $path = $publication->image_path;
+        $animal = $publication->animal_id;
+
+        $publication->delete();
+        Storage::disk('public')->delete($path);
+
+        return redirect()->route('animaux.show', $animal)
+            ->with('status', 'Publication supprimée.');
     }
 }
