@@ -99,7 +99,31 @@
 }
 
 /* Point bleu pour les messages non lus */
-.liste-messages li.non-lu span::before {
+.liste-messages form {
+    margin: 0;
+}
+
+/* Annule le margin-top général des boutons de formulaire */
+.liste-messages form button[type="submit"] {
+    margin: 0;
+}
+
+.lien-message {
+    background: none;
+    color: var(--texte);
+    padding: 0;
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+}
+
+.lien-message:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+/* Point de couleur pour les messages non lus */
+.liste-messages li.non-lu .lien-message::before {
     content: "";
     display: inline-block;
     width: 8px;
@@ -108,6 +132,10 @@
     border-radius: 50%;
     background: var(--accent);
     vertical-align: middle;
+}
+
+.liste-messages li.non-lu .lien-message {
+    font-weight: 600;
 }
 
 .message-droite {

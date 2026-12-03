@@ -76,8 +76,11 @@
             @endphp
 
             <li class="{{ $notification->read_at ? '' : 'non-lu' }}">
-                <span>{{ $data['message'] }}</span>
-
+                <form method="POST" action="{{ route('messages.lire', $notification->id) }}">
+                    @csrf
+                    <button type="submit" class="lien-message">{{ $data['message'] }}</button>
+                </form>
+                
                 <div class="message-droite">
                     <small>{{ $notification->created_at->format('d/m/Y H:i') }}</small>
 

@@ -14,6 +14,7 @@ use App\Http\Controllers\AnimalGroupeController;
 use App\Http\Controllers\RencontreController;
 use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\MessageController;
 
 // Accueil
 Route::get('/', [AnimauxController::class, 'index'])->name('home');
@@ -63,6 +64,10 @@ Route::middleware('auth')->group(function () {
         ->name('animaux.groupe.update');
     Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImage'])
         ->name('animaux.image.destroy');
+
+    // Messages
+    Route::post('/messages/{notification}/lire', [MessageController::class, 'lire'])
+        ->name('messages.lire');
 
     // Déconnexion
     Route::post('/deconnexion', [AuthController::class, 'logout'])
