@@ -11,10 +11,11 @@
     <nav>
         <a href="{{ route('home') }}">Accueil</a>
         @auth
-            <a href="{{ route('account.show') }}">Mon compte</a>
+            <a href="{{ route('activites.index') }}">Activités</a>            <a href="{{ route('account.show') }}">Mon compte</a>
             @if (auth()->user()->role === \App\Models\User::ROLE_MANAGER)
                 <a href="{{ route('admin.index') }}">Administration</a>
             @endif
+
             <form method="post" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit">Se déconnecter</button>

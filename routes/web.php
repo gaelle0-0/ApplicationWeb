@@ -11,6 +11,7 @@ use App\Http\Controllers\CompteController;
 use App\Http\Middleware\EnsureManager;
 use App\Http\Controllers\AdministrationController;
 use App\Http\Controllers\AnimalGroupeController;
+use App\Http\Controllers\RencontreController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,6 +20,16 @@ Route::get('/', function () {
 Route::middleware(['auth', EnsureManager::class])->group(function () {
     Route::get('/administration', [AdministrationController::class, 'index'])
         ->name('admin.index');
+
+    // Pour les rencontre(activité)
+    Route::get('/activites', [RencontreController::class, 'index'])
+        ->name('activites.index');
+    Route::get('/activites/creer', [RencontreController::class, 'create'])
+        ->name('activites.create');
+    Route::post('/activites', [RencontreController::class, 'store'])
+        ->name('activites.store');
+    Route::get('/activites/{rencontre}', [RencontreController::class, 'show'])
+        ->name('activites.show');
 });
 
 //Pour le compte
@@ -76,3 +87,4 @@ Route::post('/langue', function (Request $request) {
 // Pour ajouter à un groupe
 Route::put('/animaux/{animal}/groupe', [AnimalGroupeController::class, 'update'])
     ->name('animaux.groupe.update');
+
