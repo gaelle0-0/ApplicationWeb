@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(GroupeSeeder::class);
+        
         $user = User::factory()->create([
             'name' => 'Administrateur',
             'email' => 'administrateur@admin.com'
