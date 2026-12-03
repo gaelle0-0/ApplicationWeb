@@ -27,7 +27,7 @@ class CreationAnimalTest extends TestCase
        
         $response->assertRedirect(route('account.show'));
         $this->assertDatabaseHas('animaux', [
-            'nom' => 'Mauvais',
+            'nom' => 'Filou',
             'espece' => 'Chat',
             'user_id' => $user->id,
         ]);
