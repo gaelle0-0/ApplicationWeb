@@ -1,0 +1,180 @@
+/* =========================================================
+   Profil d'un animal (style Instagram)
+   ========================================================= */
+
+.page-profil {
+    max-width: 935px;
+    margin: 0 auto;
+}
+
+/* ---------- En-tête ---------- */
+
+.profil {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 7vw, 5rem);
+    padding: 1rem 0 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--bordure);
+}
+
+/* Photo ronde avec contour dégradé */
+.profil-photo {
+    flex-shrink: 0;
+    width: clamp(90px, 20vw, 150px);
+    aspect-ratio: 1 / 1;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--degrade);
+}
+
+.profil-photo img,
+.profil-initiale {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--fond);
+    object-fit: cover;
+}
+
+.profil-initiale {
+    display: grid;
+    place-items: center;
+    background: #efefef;
+    color: var(--texte-pale);
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+/* Infos à droite */
+.profil-infos {
+    flex: 1;
+    min-width: 0;
+}
+
+.profil-infos p {
+    margin: 0.3rem 0;
+}
+
+.profil-entete {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.profil-entete h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.profil-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.profil-actions form {
+    margin: 0;
+}
+
+/* Boutons gris pâle, comme « Modifier le profil » sur Instagram */
+.profil-actions .bouton,
+.profil .choix-groupe summary {
+    background: #efefef;
+    color: var(--texte);
+    padding: 0.4rem 1rem;
+    margin: 0;
+}
+
+.profil-actions .bouton:hover,
+.profil .choix-groupe summary:hover {
+    background: var(--bordure);
+}
+
+.profil-actions .bouton-danger {
+    padding: 0.4rem 1rem;
+}
+
+.profil-stats {
+    font-size: 1rem;
+}
+
+.profil .choix-groupe {
+    margin-top: 0.75rem;
+}
+
+.profil .choix-groupe form {
+    margin-top: 0.75rem;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1rem;
+}
+
+/* ---------- Onglet Publications ---------- */
+
+.onglet-publications {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.onglet-publications h2 {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texte-pale);
+}
+
+.onglet-publications .bouton {
+    margin: 0;
+    padding: 0.4rem 1rem;
+}
+
+.vide {
+    color: var(--texte-pale);
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* ---------- Commentaires ---------- */
+
+.commentaires-animal {
+    margin-top: 2.5rem;
+}
+
+/* ---------- Boutons de l'en-tête : alignés et de même hauteur ---------- */
+
+.profil-actions {
+    align-items: center;
+}
+
+.profil-actions a.bouton,
+.profil-actions form button[type="submit"],
+.profil .choix-groupe summary {
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0 1rem;
+    line-height: 1;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+    .profil {
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .profil-entete h1 {
+        font-size: 1.2rem;
+    }
+}

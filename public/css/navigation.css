@@ -1,0 +1,70 @@
+/* =========================================================
+   Navigation
+   ========================================================= */
+
+header,
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bordure);
+}
+
+header nav,
+body > nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    padding-block: 0.85rem;
+    /* Pleine largeur, mais le contenu reste aligné avec celui de <main> */
+    padding-inline: max(
+        var(--marge),
+        calc((100% - var(--largeur)) / 2 + var(--marge))
+    );
+}
+
+header nav a,
+body > nav a {
+    color: var(--texte);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+header nav a:hover,
+body > nav a:hover {
+    text-decoration: none;
+    opacity: 0.6;
+}
+
+header nav form,
+body > nav form {
+    margin: 0 0 0 auto;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+header nav button,
+body > nav button {
+    background: none;
+    color: var(--texte-pale);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--bordure);
+}
+
+header nav button:hover,
+body > nav button:hover {
+    background: var(--fond);
+    color: var(--texte);
+}
+
+@media (max-width: 600px) {
+    header nav,
+    body > nav {
+        gap: 1rem;
+    }
+}

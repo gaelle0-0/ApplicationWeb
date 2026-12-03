@@ -1,0 +1,111 @@
+/* =========================================================
+   Formulaires, recherche et messages
+   ========================================================= */
+
+form {
+    margin: 1rem 0;
+}
+
+main > form,
+main section > form {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    max-width: 520px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texte-pale);
+    margin: 1rem 0 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    color: var(--texte);
+    transition:
+        border-color 0.15s,
+        background 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--texte-pale);
+    background: #fff;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form button[type="submit"] {
+    margin-top: 1.25rem;
+}
+
+.erreur {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin: 0.35rem 0 0;
+}
+
+/* ---------- Barre de recherche ---------- */
+
+.recherche {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: none;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.recherche label {
+    position: absolute;
+    left: -9999px; /* caché à l'œil, mais lu par les lecteurs d'écran */
+}
+
+.recherche input {
+    flex: 1;
+    border-radius: 999px;
+    padding-left: 1.1rem;
+}
+
+.recherche button {
+    margin: 0;
+    border-radius: 999px;
+}
+
+/* ---------- Messages de confirmation ---------- */
+
+.message,
+.status,
+.alert {
+    background: #e8f5ee;
+    color: var(--succes);
+    border: 1px solid #c3e6d0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}

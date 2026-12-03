@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Réseau d\'animaux')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/boutons.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/formulaires.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cartes.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/publications.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/compte.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pagination.css') }}">
     @stack('scripts')
 </head>
 <body>

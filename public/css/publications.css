@@ -1,0 +1,103 @@
+/* =========================================================
+   Publications
+   ========================================================= */
+
+/* Page de toutes les publications */
+.grille-publications {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.carte-publication {
+    padding: 0;
+    overflow: hidden;
+    transition:
+        box-shadow 0.2s,
+        transform 0.2s;
+}
+
+.carte-publication:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.carte-publication img {
+    border-radius: 0;
+    margin: 0;
+}
+
+.carte-publication p {
+    padding: 0 1rem;
+}
+
+.carte-publication p:last-child {
+    padding-bottom: 1rem;
+    color: var(--texte-pale);
+    font-size: 0.9rem;
+}
+
+/* Grille du profil de l'animal : 3 colonnes serrées comme Instagram */
+.grille-profil {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.grille-profil img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: opacity 0.2s;
+}
+
+.grille-profil a:hover img {
+    opacity: 0.8;
+}
+
+/* Une publication seule */
+.publication {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+.publication > p,
+.publication > h2,
+.publication > form {
+    padding: 0 1rem;
+}
+
+.publication > p:first-child {
+    padding: 0.9rem 1rem;
+    margin: 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.publication img {
+    aspect-ratio: auto;
+    max-height: 700px;
+    object-fit: contain;
+    background: #000;
+    border-radius: 0;
+    margin: 0;
+}
+
+.publication form {
+    background: none;
+    border: none;
+    padding-top: 0;
+    max-width: none;
+}
+
+.publication textarea {
+    min-height: 60px;
+}
+
+@media (max-width: 600px) {
+    .grille-publications {
+        grid-template-columns: 1fr;
+    }
+}

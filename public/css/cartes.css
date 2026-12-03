@@ -1,0 +1,60 @@
+/* =========================================================
+   Cartes, badge de groupe et choix du groupe
+   ========================================================= */
+
+main article,
+.carte-activite {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--ombre);
+}
+
+main article h2 {
+    margin: 0 0 0.5rem;
+}
+
+main article p {
+    margin: 0.35rem 0;
+}
+
+/* Images d'animaux dans les cartes : carrées et bien cadrées */
+main article img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Badge de groupe ---------- */
+
+.badge-groupe {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-pale);
+    color: var(--accent-fonce);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---------- Choix du groupe (details) ---------- */
+
+.choix-groupe summary {
+    list-style: none;
+}
+
+.choix-groupe summary::-webkit-details-marker {
+    display: none;
+}
+
+.choix-groupe[open] summary {
+    background: var(--texte-pale);
+}
+
+.choix-groupe form {
+    max-width: 400px;
+}
