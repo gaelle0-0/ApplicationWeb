@@ -16,5 +16,7 @@ abstract class TestCase extends BaseTestCase
         Http::preventStrayRequests();
         Notification::fake();
         Storage::fake('public');
+        $this->withoutVite();
+
     }
 }
