@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompteController;
 use App\Http\Middleware\EnsureManager;
 use App\Http\Controllers\AdministrationController;
+use App\Http\Controllers\AnimalGroupeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -71,3 +72,7 @@ Route::post('/langue', function (Request $request) {
 
     return back();
 })->name('locale.update');
+
+// Pour ajouter à un groupe
+Route::put('/animaux/{animal}/groupe', [AnimalGroupeController::class, 'update'])
+    ->name('animaux.groupe.update');

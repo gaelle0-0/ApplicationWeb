@@ -30,6 +30,40 @@
         <a class="bouton" href="{{ route('animaux.index') }}">{{ __('interface.back') }}</a>
     </p>
 
+    @if ($animal->groupe)
+        <p>Groupe : <strong>{{ $animal->groupe->nom }}</strong></p>
+    @endif
+
+    {{-- Bouton + liste, seulement pour le propriétaire --}}
+    @can('update', $animal)
+        <details class="choix-groupe" @if ($errors->has('groupe_id')) open @endif>
+            <summary class="bouton">
+                {{ $animal->groupe ? 'Changer de groupe' : 'Ajouter à un groupe' }}
+            </summary>
+
+            <form method="POST" action="{{ route('animaux.groupe.update', $animal) }}">
+                @csrf
+                @method('PUT')
+
+                <label for="groupe_id">Groupe</label>
+                <select id="groupe_id" name="groupe_id">
+                    <option value="">-- Choisir un groupe --</option>
+                    @foreach ($groupes as $groupe)
+                        <option value="{{ $groupe->id }}"
+                            @selected(old('groupe_id', $animal->groupe_id) == $groupe->id)>
+                            {{ $groupe->nom }}
+                        </option>
+                    @endforeach
+                </select>
+
+                @error('groupe_id')
+                    <p class="erreur">{{ $message }}</p>
+                @enderror
+
+                <button type="submit">Confirmer</button>
+            </form>
+        </details>
+    @endcan
     @can('delete', $animal)
         <form method="post" action="{{ route('animaux.destroy', $animal) }}">
             @csrf

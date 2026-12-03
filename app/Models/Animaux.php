@@ -27,4 +27,8 @@ class Animaux extends Model
     public function comments(): HasMany{
         return $this->hasMany(Commentaire::class, 'animal_id');
     }
+
+    public function groupe(): BelongsTo{
+        return $this->belongsTo(Groupe::class, 'groupe_id');
+    }
 }
