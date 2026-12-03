@@ -110,6 +110,35 @@
     vertical-align: middle;
 }
 
+.message-droite {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.message-droite form {
+    margin: 0;
+}
+
+.liste-messages .bouton-desinscrire {
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    background: none;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.liste-messages .bouton-desinscrire:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.desinscrit {
+    font-style: italic;
+}
+
 @media (max-width: 600px) {
     .liste-messages li {
         flex-direction: column;

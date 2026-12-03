@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
         ->name('activites.destroy');
     Route::post('/activites/{rencontre}/inscriptions', [ParticipationController::class, 'store'])
         ->name('activites.inscriptions.store');
+    Route::delete('/activites/{rencontre}/inscriptions/{animal}', [ParticipationController::class, 'destroy'])
+        ->name('activites.inscriptions.destroy');
 
     // Publications (écritures)
     Route::get('/publications/creer', [PublicationController::class, 'create'])

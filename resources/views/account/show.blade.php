@@ -3,8 +3,10 @@
 @section('title', 'Mon compte')
 
 @section('content')
-@php $messages = auth()->user()->notifications->take(5); @endphp
-
+@php
+    $messages = auth()->user()->notifications->take(5);
+    $animaux->load('rencontres:id'); // pour savoir à quoi chaque animal est encore inscrit
+@endphp
 <div class="page-profil">
 
     @if (session('status'))
@@ -66,9 +68,31 @@
 
     <ul class="liste-messages">
         @forelse ($messages as $notification)
+            @php
+                $data = $notification->data;
+                $animalInscrit = $animaux->firstWhere('id', $data['animal_id'] ?? null);
+                $encoreInscrit = $animalInscrit
+                    && $animalInscrit->rencontres->contains('id', $data['rencontre_id'] ?? null);
+            @endphp
+
             <li class="{{ $notification->read_at ? '' : 'non-lu' }}">
-                <span>{{ $notification->data['message'] }}</span>
-                <small>{{ $notification->created_at->format('d/m/Y H:i') }}</small>
+                <span>{{ $data['message'] }}</span>
+
+                <div class="message-droite">
+                    <small>{{ $notification->created_at->format('d/m/Y H:i') }}</small>
+
+                    @if ($encoreInscrit)
+                        <form method="POST"
+                            action="{{ route('activites.inscriptions.destroy', [$data['rencontre_id'], $data['animal_id']]) }}"
+                            onsubmit="return confirm('Désinscrire {{ $animalInscrit->nom }} de cette activité?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="bouton-desinscrire">Se désinscrire</button>
+                        </form>
+                    @elseif (isset($data['animal_id']))
+                        <small class="desinscrit">Désinscrit</small>
+                    @endif
+                </div>
             </li>
         @empty
             <li class="vide">Aucun message.</li>
