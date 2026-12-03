@@ -10,6 +10,7 @@
 <body>
     <nav>
         <a href="{{ route('home') }}">Accueil</a>
+        <a href="{{ route('publications.index') }}">Publications</a>
         @auth
             <a href="{{ route('activites.index') }}">Activités</a>            <a href="{{ route('account.show') }}">Mon compte</a>
             @if (auth()->user()->role === \App\Models\User::ROLE_MANAGER)

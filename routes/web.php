@@ -13,72 +13,86 @@ use App\Http\Controllers\AdministrationController;
 use App\Http\Controllers\AnimalGroupeController;
 use App\Http\Controllers\RencontreController;
 use App\Http\Controllers\ParticipationController;
+use App\Http\Controllers\PublicationController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Accueil
+Route::get('/', [AnimauxController::class, 'index'])->name('home');
 
+// ===== Administration : manager seulement =====
 Route::middleware(['auth', EnsureManager::class])->group(function () {
     Route::get('/administration', [AdministrationController::class, 'index'])
         ->name('admin.index');
+});
 
-    // Pour les rencontre(activité)
+// ===== Toute personne connectée =====
+Route::middleware('auth')->group(function () {
+    // Compte
+    Route::get('/compte', [CompteController::class, 'show'])
+        ->name('account.show');
+
+    // Activités (rencontres)
     Route::get('/activites', [RencontreController::class, 'index'])
         ->name('activites.index');
     Route::get('/activites/creer', [RencontreController::class, 'create'])
         ->name('activites.create');
     Route::post('/activites', [RencontreController::class, 'store'])
         ->name('activites.store');
-    Route::post('/activites/{rencontre}/inscriptions', [ParticipationController::class, 'store'])
-        ->name('activites.inscriptions.store');
-    Route::delete('/activites/{rencontre}', [RencontreController::class, 'destroy'])
-        ->name('activites.destroy');
     Route::get('/activites/{rencontre}', [RencontreController::class, 'show'])
         ->name('activites.show');
+    Route::delete('/activites/{rencontre}', [RencontreController::class, 'destroy'])
+        ->name('activites.destroy');
+    Route::post('/activites/{rencontre}/inscriptions', [ParticipationController::class, 'store'])
+        ->name('activites.inscriptions.store');
+
+    // Publications (écritures)
+    Route::get('/publications/creer', [PublicationController::class, 'create'])
+        ->name('publications.create');
+    Route::post('/publications', [PublicationController::class, 'store'])
+        ->name('publications.store');
+    Route::post('/publications/{publication}/aimer', [PublicationController::class, 'aimer'])
+        ->name('publications.aimer');
+    Route::post('/publications/{publication}/commentaires', [PublicationController::class, 'commenter'])
+        ->name('publications.commentaires.store');
+
+    // Animaux : groupe et image
+    Route::put('/animaux/{animal}/groupe', [AnimalGroupeController::class, 'update'])
+        ->name('animaux.groupe.update');
+    Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImage'])
+        ->name('animaux.image.destroy');
+
+    // Déconnexion
+    Route::post('/deconnexion', [AuthController::class, 'logout'])
+        ->name('logout');
 });
 
-//Pour le compte
-Route::get('/', [AnimauxController::class, 'index'])->name('home');
+// ===== Visiteurs non connectés =====
+Route::middleware('guest')->group(function () {
+    Route::get('/inscription', [InscriptionController::class, 'create'])
+        ->name('register');
+    Route::post('/inscription', [InscriptionController::class, 'store'])
+        ->name('register.store');
 
-Route::get('/compte', [CompteController::class, 'show'])
-    ->middleware('auth')->name('account.show');
+    Route::get('/connexion', [AuthController::class, 'create'])
+        ->name('login');
+    Route::post('/connexion', [AuthController::class, 'login'])
+        ->middleware('throttle:6,1')
+        ->name('login.store');
+});
 
+// ===== Public =====
+Route::get('/publications', [PublicationController::class, 'index'])
+    ->name('publications.index');
+Route::get('/publications/{publication}', [PublicationController::class, 'show'])
+    ->whereNumber('publication')
+    ->name('publications.show');
 
-//Pour l inscription
-Route::get('/inscription', [InscriptionController::class, 'create'])
-    ->middleware('guest')->name('register');
-
-Route::post('/inscription', [InscriptionController::class, 'store'])
-    ->middleware('guest')->name('register.store');
-
-
-// Pour la connexion et deconnexion
-Route::get('/connexion', [AuthController::class, 'create'])
-    ->middleware('guest')->name('login');
-
-Route::post('/connexion', [AuthController::class, 'login'])
-    ->middleware(['guest', 'throttle:6,1'])->name('login.store');
-
-Route::post('/deconnexion', [AuthController::class, 'logout'])
-    ->middleware('auth')->name('logout');
-
-
-// Recherche d animaux
 Route::get('/recherche/animaux', RechercheAnimalController::class)
     ->name('recherche.animaux');
 
-
-// Image de profil animal
-Route::delete('/animaux/{animal}/image', [AnimauxController::class, 'destroyImage'])
-    ->name('animaux.image.destroy');
-
-
-// Resource controller pour les animaux
 Route::resource('animaux', AnimauxController::class)
     ->parameters(['animaux' => 'animal'])
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
 
-// Pour la langue de l application
 Route::post('/langue', function (Request $request) {
     $data = $request->validate([
         'locale' => ['required', Rule::in(['fr', 'en'])],
@@ -88,8 +102,3 @@ Route::post('/langue', function (Request $request) {
 
     return back();
 })->name('locale.update');
-
-// Pour ajouter à un groupe
-Route::put('/animaux/{animal}/groupe', [AnimalGroupeController::class, 'update'])
-    ->name('animaux.groupe.update');
-

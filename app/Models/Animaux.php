@@ -38,4 +38,10 @@ class Animaux extends Model
         return $this->belongsToMany(Rencontre::class, 'animal_rencontre', 'animal_id', 'rencontre_id')
             ->withTimestamps();
     }
+
+    //les publication
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class, 'animal_id')->latest();
+    }
 }

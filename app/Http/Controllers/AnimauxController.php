@@ -13,6 +13,7 @@ use App\Models\Animaux;
 use App\Models\User;
 use App\Models\Groupe;
 use App\Models\Commentaire;
+use App\Models\Publication;
 
 
 class AnimauxController extends Controller
@@ -72,7 +73,7 @@ class AnimauxController extends Controller
         abort_if($animal->published_at === null, 404);
 
         return view('animaux.show', [
-            'animal' => $animal->load('user', 'comments', 'groupe'),
+            'animal' => $animal->load('user', 'comments', 'groupe', 'publications'),
             'groupes' => Groupe::orderBy('nom')->get(),
         ]);
     }

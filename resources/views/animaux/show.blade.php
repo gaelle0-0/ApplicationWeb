@@ -64,6 +64,24 @@
             </form>
         </details>
     @endcan
+    
+    <h2>Publications</h2>
+
+    @can('update', $animal)
+        <a href="{{ route('publications.create', ['animal' => $animal->id]) }}" class="bouton">
+            Publier une photo
+        </a>
+    @endcan
+
+    <div class="grille-profil">
+        @forelse ($animal->publications as $publication)
+            <a href="{{ route('publications.show', $publication) }}">
+                <img src="{{ $publication->imageUrl() }}" alt="Publication de {{ $animal->nom }}">
+            </a>
+        @empty
+            <p>Aucune publication.</p>
+        @endforelse
+    </div>
     @can('delete', $animal)
         <form method="post" action="{{ route('animaux.destroy', $animal) }}">
             @csrf
