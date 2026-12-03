@@ -11,7 +11,11 @@
                 <a href="{{ route('activites.show', $rencontre) }}">{{ $rencontre->titre }}</a>
             </h2>
             <p>{{ $rencontre->date->format('d/m/Y') }} · {{ $rencontre->lieu }}</p>
-            <p>{{ $rencontre->places }} places</p>
+            @if ($rencontre->animaux_count >= $rencontre->places)
+                <p><strong>Complet</strong></p>
+            @else
+                <p>{{ $rencontre->places - $rencontre->animaux_count }} places restantes sur {{ $rencontre->places }}</p>
+            @endif
         </article>
     @empty
         <p>Aucune activité à venir pour le moment.</p>

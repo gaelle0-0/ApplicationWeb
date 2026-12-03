@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
 
 class Rencontre extends Model
 {
@@ -16,5 +18,11 @@ class Rencontre extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+    
+    public function animaux(): BelongsToMany
+    {
+        return $this->belongsToMany(Animaux::class, 'animal_rencontre', 'rencontre_id', 'animal_id')
+            ->withTimestamps();
     }
 }

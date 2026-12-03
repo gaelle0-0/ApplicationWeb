@@ -7,6 +7,9 @@ use App\Http\Requests\EnregistrerRencontreRequest;
 use App\Models\Rencontre;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use App\Models\Animaux;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 
 class RencontreController extends Controller
@@ -28,6 +31,7 @@ class RencontreController extends Controller
     public function index(): View
     {
         $rencontres = Rencontre::query()
+            ->withCount('animaux')
             ->whereDate('date', '>=', today())
             ->orderBy('date')
             ->paginate(10);
@@ -35,10 +39,27 @@ class RencontreController extends Controller
         return view('activites.index', compact('rencontres'));
     }
 
-    public function show(Rencontre $rencontre): View
+    public function show(Request $request, Rencontre $rencontre): View
     {
-        return view('activites.show', [
-            'rencontre' => $rencontre->load('user:id,name'),
-        ]);
+        $rencontre->load('user:id,name', 'animaux:id,nom')->loadCount('animaux');
+
+        // Mes animaux qui ne sont pas encore inscrits à cette activité
+        $mesAnimaux = Animaux::query()
+            ->where('user_id', $request->user()->id)
+            ->whereDoesntHave('rencontres', fn ($q) => $q->whereKey($rencontre->id))
+            ->orderBy('nom')
+            ->get();
+
+        return view('activites.show', compact('rencontre', 'mesAnimaux'));
+    }
+    
+    public function destroy(Rencontre $rencontre): RedirectResponse
+    {
+        Gate::authorize('delete', $rencontre);
+
+        $rencontre->delete();
+
+        return redirect()->route('activites.index')
+            ->with('status', 'Activité supprimée.');
     }
 }

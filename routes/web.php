@@ -12,6 +12,7 @@ use App\Http\Middleware\EnsureManager;
 use App\Http\Controllers\AdministrationController;
 use App\Http\Controllers\AnimalGroupeController;
 use App\Http\Controllers\RencontreController;
+use App\Http\Controllers\ParticipationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,6 +29,10 @@ Route::middleware(['auth', EnsureManager::class])->group(function () {
         ->name('activites.create');
     Route::post('/activites', [RencontreController::class, 'store'])
         ->name('activites.store');
+    Route::post('/activites/{rencontre}/inscriptions', [ParticipationController::class, 'store'])
+        ->name('activites.inscriptions.store');
+    Route::delete('/activites/{rencontre}', [RencontreController::class, 'destroy'])
+        ->name('activites.destroy');
     Route::get('/activites/{rencontre}', [RencontreController::class, 'show'])
         ->name('activites.show');
 });

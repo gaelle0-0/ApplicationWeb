@@ -14,4 +14,11 @@
         <p>Aucun animal.</p>
     @endforelse
     <a href="{{ route('activites.create') }}" class="bouton">Créer une activité</a>
+    <h2>Messages</h2>
+    @forelse (auth()->user()->notifications->take(5) as $notification)
+        <p>{{ $notification->data['message'] }}
+        <small>({{ $notification->created_at->format('d/m/Y H:i') }})</small></p>
+    @empty
+        <p>Aucun message.</p>
+    @endforelse
 @endsection
