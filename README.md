@@ -155,7 +155,7 @@ Les valeurs secrètes ne sont jamais dans Git.
 - **Agent :** Claude (Anthropic)
 - **Test visé :** `tests/Feature/CreationAnimalTest.php` (récit 2 : créer le profil d'un animal)
 - **Prompt :** « Fais-moi les tests de création d'animaux fais les comme mes notes de cours demandent. »
-- **Commit :** [identifiant du commit, avec `git log --oneline`]
+- **Commit :** `28e4bf5` (tests de création d'animal et correction du bogue trouvé par le test)
 - **Vérifications effectuées :**
     - J'ai relu chaque assertion et vérifié qu'elle correspond à un critère du récit.
     - J'ai exécuté les tests localement.
@@ -167,7 +167,7 @@ Les valeurs secrètes ne sont jamais dans Git.
 - **Agent :** Claude (Anthropic)
 - **Récit visé :** récit 5, ajouter mes animaux dans des groupes
 - **Prompt :** « Fais-moi la création de groupes d'animaux comme oiseaux, chien, chat, hamster. Prends les 10 espèces d'animaux les plus populaires en animal de compagnie pour faire les groupes. Les groupes vont être de base dans la base de données pour qu'un propriétaire décide d'ajouter son animal dans un groupe ou non. »
-- **Commit :** [identifiant du commit des groupes]
+- **Commit :** `118edc6` (ajout des 10 groupes d'animaux de base)
 - **Vérifications effectuées :**
     - J'ai demandé seulement la création des groupes d'abord, puis l'ajout d'un animal dans un groupe à une étape séparée.
     - J'ai réutilisé le modèle `Groupe` et la migration qui existaient déjà au lieu d'en créer de nouveaux.
