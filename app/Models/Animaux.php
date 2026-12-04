@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 
 class Animaux extends Model
@@ -26,5 +27,21 @@ class Animaux extends Model
 
     public function comments(): HasMany{
         return $this->hasMany(Commentaire::class, 'animal_id');
+    }
+
+    public function groupe(): BelongsTo{
+        return $this->belongsTo(Groupe::class, 'groupe_id');
+    }
+
+    public function rencontres(): BelongsToMany
+    {
+        return $this->belongsToMany(Rencontre::class, 'animal_rencontre', 'animal_id', 'rencontre_id')
+            ->withTimestamps();
+    }
+
+    //les publication
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class, 'animal_id')->latest();
     }
 }

@@ -1,0 +1,67 @@
+/* =========================================================
+   Boutons
+   ========================================================= */
+
+button,
+.bouton,
+summary.bouton {
+    display: inline-block;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background 0.15s,
+        transform 0.1s;
+}
+
+button:hover,
+.bouton:hover {
+    background: var(--accent-fonce);
+    text-decoration: none;
+}
+
+button:active,
+.bouton:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background: var(--accent);
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bouton-danger,
+button.bouton-danger {
+    background: none;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.bouton-danger:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.bouton-like {
+    background: none;
+    color: var(--texte);
+    padding: 0.3rem 0;
+    font-size: 1rem;
+}
+
+.bouton-like:hover {
+    background: none;
+    color: var(--danger);
+}
+
+a.bouton {
+    margin-bottom: 1.5rem;
+}

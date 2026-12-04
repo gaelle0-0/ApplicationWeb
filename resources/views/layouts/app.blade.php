@@ -5,16 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Réseau d\'animaux')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/boutons.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/formulaires.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cartes.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/publications.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/compte.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pagination.css') }}">
     @stack('scripts')
 </head>
 <body>
     <nav>
         <a href="{{ route('home') }}">Accueil</a>
+        <a href="{{ route('publications.index') }}">Publications</a>
+        <a href="{{ route('spa') }}">App Vue</a>
         @auth
-            <a href="{{ route('account.show') }}">Mon compte</a>
+            <a href="{{ route('activites.index') }}">Activités</a>            <a href="{{ route('account.show') }}">Mon compte</a>
             @if (auth()->user()->role === \App\Models\User::ROLE_MANAGER)
                 <a href="{{ route('admin.index') }}">Administration</a>
             @endif
+
             <form method="post" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit">Se déconnecter</button>

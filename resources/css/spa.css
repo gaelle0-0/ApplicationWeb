@@ -1,0 +1,46 @@
+/* Navigation de l'application Vue */
+#app > nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.85rem var(--marge);
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+}
+
+#app > nav a,
+#app > nav span {
+    color: var(--texte);
+    font-weight: 500;
+}
+
+#app > nav > :last-child {
+    margin-left: auto; /* « Connecté » ou « Connexion » à droite */
+}
+
+/* Liste des animaux en cartes */
+#app main ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+#app main li {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1rem;
+}
+
+#app main li a {
+    font-weight: 600;
+}
+
+/* Détail d'un animal */
+#app article img {
+    max-width: 400px;
+    border-radius: var(--rayon);
+    margin-top: 1rem;
+}

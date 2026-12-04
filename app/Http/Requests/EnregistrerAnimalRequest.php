@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EnregistrerAnimalRequest extends FormRequest
 {
@@ -23,7 +24,12 @@ class EnregistrerAnimalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nom' => ['required', 'string', 'max:60'],
+            'nom' => [
+                'required', 'string', 'max:60',
+                Rule::unique('animaux', 'nom')
+                    ->where(fn ($q) => $q->where('user_id', $this->user()->id))
+                    ->ignore($this->route('animal')),
+            ],
             'espece' => ['required', 'string', 'max:60'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];

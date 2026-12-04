@@ -1,0 +1,175 @@
+/* =========================================================
+   Page Mon compte
+   ========================================================= */
+
+.compte-actions {
+    margin-top: 1rem;
+}
+
+/* ---------- Mes animaux : photos rondes ---------- */
+
+.grille-animaux {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.animal-rond {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 96px;
+    color: var(--texte);
+    text-align: center;
+}
+
+.animal-rond:hover {
+    text-decoration: none;
+}
+
+.animal-rond-photo {
+    display: block;
+    width: 86px;
+    height: 86px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--degrade);
+    transition: transform 0.2s;
+}
+
+.animal-rond:hover .animal-rond-photo {
+    transform: scale(1.05);
+}
+
+.animal-rond-photo img,
+.animal-rond-photo .profil-initiale {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid var(--fond);
+    object-fit: cover;
+    font-size: 1.75rem;
+}
+
+.animal-rond-nom {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.animal-rond-espece {
+    font-size: 0.75rem;
+    color: var(--texte-pale);
+}
+
+/* ---------- Messages ---------- */
+
+.liste-messages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    overflow: hidden;
+}
+
+.liste-messages li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.liste-messages li:last-child {
+    border-bottom: none;
+}
+
+.liste-messages small {
+    flex-shrink: 0;
+    color: var(--texte-pale);
+    font-size: 0.8rem;
+}
+
+/* Point bleu pour les messages non lus */
+.liste-messages form {
+    margin: 0;
+}
+
+/* Annule le margin-top général des boutons de formulaire */
+.liste-messages form button[type="submit"] {
+    margin: 0;
+}
+
+.lien-message {
+    background: none;
+    color: var(--texte);
+    padding: 0;
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+}
+
+.lien-message:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+/* Point de couleur pour les messages non lus */
+.liste-messages li.non-lu .lien-message::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+}
+
+.liste-messages li.non-lu .lien-message {
+    font-weight: 600;
+}
+
+.message-droite {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.message-droite form {
+    margin: 0;
+}
+
+.liste-messages .bouton-desinscrire {
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    background: none;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.liste-messages .bouton-desinscrire:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.desinscrit {
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .liste-messages li {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}

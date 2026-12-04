@@ -1,0 +1,108 @@
+/* =========================================================
+   Pagination et pied de page
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+.pagination li {
+    margin: 0;
+}
+
+.pagination a:hover {
+    background: var(--fond);
+    text-decoration: none;
+}
+
+.pagination a,
+.pagination span {
+    display: block;
+    min-width: 2.2rem;
+    padding: 0.4rem 0.7rem;
+    text-align: center;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--carte);
+    color: var(--texte);
+    font-size: 0.9rem;
+}
+
+.pagination .active span {
+    background: var(--texte);
+    color: #fff;
+    border-color: var(--texte);
+}
+
+.pagination .disabled span {
+    color: var(--bordure);
+}
+
+/* ---------- Pied de page ---------- */
+
+footer {
+    border-top: 1px solid var(--bordure);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--texte-pale);
+    font-size: 0.85rem;
+}
+
+footer form {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+footer label {
+    margin: 0;
+}
+
+footer select {
+    width: auto;
+    padding: 0.3rem 0.5rem;
+}
+
+/* ---------- Sélecteur de langue : coin en bas à droite ---------- */
+
+form[action$="/langue"] {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    max-width: none;
+}
+
+form[action$="/langue"] label {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+form[action$="/langue"] select {
+    width: auto;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    border-radius: 999px;
+}
+
+form[action$="/langue"] button {
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 999px;
+}
