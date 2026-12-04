@@ -49,3 +49,22 @@ services:
         sync: false
       - key: RECAPTCHA_SECRET_KEY
         sync: false
+
+      - key: APP_LOCALE
+        value: fr
+
+      # Images persistantes (Supabase Storage)
+      - key: PUBLIC_DISK
+        value: supabase
+      - key: SUPABASE_BUCKET
+        value: images
+      - key: SUPABASE_ENDPOINT
+        sync: false
+      - key: SUPABASE_REGION
+        sync: false
+      - key: SUPABASE_ACCESS_KEY_ID
+        sync: false
+      - key: SUPABASE_SECRET_ACCESS_KEY
+        sync: false
+      - key: SUPABASE_PUBLIC_URL
+        sync: false
