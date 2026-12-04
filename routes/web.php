@@ -95,6 +95,11 @@ Route::get('/publications/{publication}', [PublicationController::class, 'show']
     ->whereNumber('publication')
     ->name('publications.show');
 
+// Application Vue (SPA)
+Route::view('/app/{path?}', 'spa')
+    ->where('path', '.*')
+    ->name('spa');
+
 Route::get('/recherche/animaux', RechercheAnimalController::class)
     ->name('recherche.animaux');
 

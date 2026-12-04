@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AnimauxController;
 use App\Http\Controllers\Api\SessionTokenController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 // Connexion et déconnexion par jeton
 Route::post('login', [SessionTokenController::class, 'store'])
@@ -25,3 +26,11 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
         ->names('api.animaux')
         ->only(['store', 'update', 'destroy']);
 });
+
+Route::get('/me', function (Request $request) {
+    return response()->json([
+        'user' => [
+            'name' => $request->user()->name,
+        ],
+    ]);
+})->middleware('auth:sanctum');
